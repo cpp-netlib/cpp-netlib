@@ -4,7 +4,7 @@
 #    (See accompanying file LICENSE_1_0.txt or copy at
 #          http://www.boost.org/LICENSE_1_0.txt)
 
-include_directories(${CPP-NETLIB_SOURCE_DIR}/include)
+include_directories(${CPP-NETLIB_SOURCE_DIR})
 
 if (Boost_FOUND)
     set(
@@ -32,5 +32,4 @@ if (Boost_FOUND)
         add_test(cpp-netlib-${test}
             ${CPP-NETLIB_BINARY_DIR}/tests/cpp-netlib-${test})
     endforeach (test)
-
 endif()
