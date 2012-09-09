@@ -1,5 +1,6 @@
 // Copyright 2009 (c) Tarro, Inc.
-// Copyright 2009-2010 (c) Dean Michael Berris <mikhailberis@gmail.com>
+// Copyright 2009-2010 (c) Dean Michael Berris <dberris@google.com>
+// Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
@@ -8,7 +9,7 @@
 #include <cstdlib>
 #include <boost/config/warning_disable.hpp>
 #define BOOST_NETWORK_NO_LIB
-#include <boost/network/protocol/http/server.hpp>
+#include <network/protocol/http/server.hpp>
 #include <boost/thread/thread.hpp>
 #include <boost/assign/list_of.hpp>
 #include <boost/lexical_cast.hpp>

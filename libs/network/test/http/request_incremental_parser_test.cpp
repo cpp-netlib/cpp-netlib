@@ -1,4 +1,5 @@
 // Copyright 2010 Dean Michael Berris.
+// Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
@@ -6,8 +7,8 @@
 #define BOOST_TEST_MODULE HTTP Incremental Request Parser Test
 #include <boost/config/warning_disable.hpp>
 #include <boost/test/unit_test.hpp>
-#include <boost/network/protocol/http/server/request_parser.hpp>
-#include <boost/network/tags.hpp>
+#include <network/protocol/http/server/request_parser.hpp>
+#include <network/tags.hpp>
 #include <boost/range.hpp>
 #include <boost/logic/tribool.hpp>
 #include <string>

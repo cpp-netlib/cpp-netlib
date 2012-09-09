@@ -1,5 +1,6 @@
 // Copyright 2009 (c) Tarro, Inc.
-// Copyright 2009 (c) Dean Michael Berris <mikhailberis@gmail.com>
+// Copyright 2009 (c) Dean Michael Berris <dberris@google.com>
+// Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
@@ -11,7 +12,7 @@
   demonstrate how easy it is to set up an HTTP server.  All we do in
   this example is create a request handler and run the server.
  */
-#include <boost/network/protocol/http/server.hpp>
+#include <network/protocol/http/server.hpp>
 #include <iostream>
 
 

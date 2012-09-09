@@ -1,5 +1,6 @@
 
 // Copyright 2010 Dean Michael Berris. 
+// Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
@@ -7,8 +8,8 @@
 #define BOOST_TEST_MODULE HTTP Asynchronous Server Tests
 
 #include <boost/config/warning_disable.hpp>
-#include <boost/network/include/http/server.hpp>
-#include <boost/network/utils/thread_pool.hpp>
+#include <network/include/http/server.hpp>
+#include <network/utils/thread_pool.hpp>
 #include <boost/range/algorithm/find_if.hpp>
 
 namespace net = boost::network;

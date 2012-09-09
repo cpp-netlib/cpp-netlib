@@ -1,10 +1,11 @@
-// Copyright 2011 Dean Michael Berris &lt;mikhailberis@gmail.com&gt;.
+// Copyright 2011 Dean Michael Berris &lt;dberris@google.com&gt;.
+// Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
 #define BOOST_TEST_MODULE HTTP 1.1 Get Streaming Test
-#include <boost/network/include/http/client.hpp>
+#include <network/include/http/client.hpp>
 #include <boost/test/unit_test.hpp>
 #include <iostream>
 

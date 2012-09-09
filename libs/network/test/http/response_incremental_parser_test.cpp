@@ -1,5 +1,6 @@
 
 //          Copyright Dean Michael Berris 2010.
+// Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          http://www.boost.org/LICENSE_1_0.txt)
@@ -7,7 +8,7 @@
 #define BOOST_TEST_MODULE HTTP Incremental Parser Test
 #include <boost/config/warning_disable.hpp>
 #include <boost/test/unit_test.hpp>
-#include <boost/network/protocol/http/parser/incremental.hpp>
+#include <network/protocol/http/parser/incremental.hpp>
 #include <boost/range.hpp>
 #include <boost/logic/tribool.hpp>
 #include <string>
@@ -45,7 +46,7 @@
  * semantics are according to expectations.
  *
  * Date: September 9, 2010
- * Author: Dean Michael Berris <mikhailberis@gmail.com>
+ * Author: Dean Michael Berris <dberris@google.com>
  */
 
 namespace tags = boost::network::tags;

@@ -1,5 +1,6 @@
 //
 //          Copyright Divye Kapoor 2008.
+// Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          https://www.boost.org/LICENSE_1_0.txt)
@@ -12,7 +13,7 @@
 #include <boost/config/warning_disable.hpp>
 #include <boost/config.hpp>
 #include <boost/test/unit_test.hpp>
-#include <boost/network/protocol/http/client.hpp>
+#include <network/protocol/http/client.hpp>
 #include <boost/cast.hpp>
 #include <string>
 #include <fstream>

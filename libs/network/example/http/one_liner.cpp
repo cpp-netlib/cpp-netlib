@@ -1,5 +1,6 @@
 
 // Copyright Dean Michael Berris 2010.
+// Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
@@ -9,7 +10,7 @@
 /*`
   
  */
-#include <boost/network/protocol/http.hpp>
+#include <network/protocol/http.hpp>
 
 
 using namespace std;
