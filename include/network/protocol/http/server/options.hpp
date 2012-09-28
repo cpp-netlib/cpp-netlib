@@ -1,11 +1,11 @@
-#ifndef BOOST_NETWORK_PROTOCOL_HTTP_SERVER_OPTIONS_HPP_20120318
-#define BOOST_NETWORK_PROTOCOL_HTTP_SERVER_OPTIONS_HPP_20120318
-
 // Copyright 2012 Dean Michael Berris <dberris@google.com>.
 // Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
+
+#ifndef NETWORK_PROTOCOL_HTTP_SERVER_OPTIONS_HPP_20120318
+#define NETWORK_PROTOCOL_HTTP_SERVER_OPTIONS_HPP_20120318
 
 #include <string>
 
@@ -17,7 +17,7 @@ class io_service;
 
 }  // namespace boost
 
-namespace boost { namespace network { namespace http {
+namespace network { namespace http {
 
 class server_options_pimpl;
 
@@ -35,8 +35,8 @@ class server_options {
   server_options& port(std::string const &port);
   std::string const port() const;
   
-  server_options& io_service(asio::io_service *service);
-  asio::io_service *io_service() const;
+  server_options& io_service(boost::asio::io_service *service);
+  boost::asio::io_service *io_service() const;
 
   server_options& reuse_address(bool setting);
   bool reuse_address() const;
@@ -79,6 +79,4 @@ class server_options {
 
 }  // namespace network
 
-}  // namespace boost
-
-#endif  // BOOST_NETWORK_PROTOCOL_HTTP_SERVER_OPTIONS_HPP_20120318
+#endif  // NETWORK_PROTOCOL_HTTP_SERVER_OPTIONS_HPP_20120318

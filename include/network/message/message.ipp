@@ -1,18 +1,18 @@
-#ifndef BOOST_NETWORK_MESSAGE_IPP_20111020
-#define BOOST_NETWORK_MESSAGE_IPP_20111020
-
 // Copyright 2011 Dean Michael Berris (dberris@google.com).
 // Copyright 2011 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
+#ifndef NETWORK_MESSAGE_IPP_20111020
+#define NETWORK_MESSAGE_IPP_20111020
+
 #include <iterator>
 #include <utility>
 #include <algorithm>
 #include <network/message/message.hpp>
 
-namespace boost { namespace network {
+namespace network {
 
 struct message_pimpl {
   message_pimpl() :
@@ -61,14 +61,14 @@ struct message_pimpl {
     source = source_;
   }
 
-  void get_headers(function<void(std::string const &, std::string const &)> inserter) const {
+  void get_headers(boost::function<void(std::string const &, std::string const &)> inserter) const {
     std::multimap<std::string, std::string>::const_iterator it  = headers_.begin(),
                                                             end = headers_.end();
     for (; it != end; ++it) inserter(it->first, it->second);
   }
 
   void get_headers(std::string const & name,
-                   function<void(std::string const &, std::string const &)> inserter) const {
+                   boost::function<void(std::string const &, std::string const &)> inserter) const {
     std::multimap<std::string, std::string>::const_iterator it = headers_.find(name),
                                                             end= headers_.end();
     while (it != end) {
@@ -77,8 +77,8 @@ struct message_pimpl {
     }
   }
 
-  void get_headers(function<bool(std::string const &, std::string const &)> predicate,
-                   function<void(std::string const &, std::string const &)> inserter) const {
+  void get_headers(boost::function<bool(std::string const &, std::string const &)> predicate,
+                   boost::function<void(std::string const &, std::string const &)> inserter) const {
     std::multimap<std::string, std::string>::const_iterator it = headers_.begin(),
                                                             end = headers_.end();
     while (it != end) {
@@ -92,7 +92,7 @@ struct message_pimpl {
     body = body_;
   }
 
-  void get_body(function<void(iterator_range<char const *>)> chunk_reader, size_t size) const {
+  void get_body(boost::function<void(boost::iterator_range<char const *>)> chunk_reader, size_t size) const {
     static char const * nullptr_ = 0;
     if (body_read_pos == body_.size())
       chunk_reader(boost::make_iterator_range(nullptr_, nullptr_));
@@ -179,17 +179,17 @@ void message::get_source(std::string & source) const {
   pimpl->get_source(source);
 }
 
-void message::get_headers(function<void(std::string const &, std::string const &)> inserter) const {
+void message::get_headers(boost::function<void(std::string const &, std::string const &)> inserter) const {
   pimpl->get_headers(inserter);
 }
 
 void message::get_headers(std::string const & name,
-                          function<void(std::string const &, std::string const &)> inserter) const {
+                          boost::function<void(std::string const &, std::string const &)> inserter) const {
   pimpl->get_headers(name, inserter);
 }
 
-void message::get_headers(function<bool(std::string const &, std::string const &)> predicate,
-                          function<void(std::string const &, std::string const &)> inserter) const {
+void message::get_headers(boost::function<bool(std::string const &, std::string const &)> predicate,
+                          boost::function<void(std::string const &, std::string const &)> inserter) const {
   pimpl->get_headers(predicate, inserter);
 }
 
@@ -197,7 +197,7 @@ void message::get_body(std::string & body) const {
   pimpl->get_body(body);
 }
 
-void message::get_body(function<void(iterator_range<char const *>)> chunk_reader, size_t size) const {
+void message::get_body(boost::function<void(boost::iterator_range<char const *>)> chunk_reader, size_t size) const {
   pimpl->get_body(chunk_reader, size);
 }
 
@@ -207,6 +207,4 @@ void message::swap(message & other) {
 
 } /* network */
 
-} /* boost */
-
-#endif /* BOOST_NETWORK_MESSAGE_IPP_20111020 */
+#endif /* NETWORK_MESSAGE_IPP_20111020 */

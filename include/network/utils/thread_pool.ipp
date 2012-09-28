@@ -1,15 +1,15 @@
-#ifndef BOOST_NETWORK_UTILS_THREAD_POOL_IPP_20111021
-#define BOOST_NETWORK_UTILS_THREAD_POOL_IPP_20111021
-
 // Copyright 2011 Dean Michael Berris <dberris@google.com>.
 // Copyright 2011 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
+#ifndef NETWORK_UTILS_THREAD_POOL_IPP_20111021
+#define NETWORK_UTILS_THREAD_POOL_IPP_20111021
+
 #include <network/utils/thread_pool.hpp>
 
-namespace boost { namespace network { namespace utils {
+namespace network { namespace utils {
 
 struct thread_pool_pimpl {
     thread_pool_pimpl(
@@ -103,7 +103,7 @@ std::size_t const thread_pool::thread_count() const {
   return pimpl->thread_count();
 }
 
-void thread_pool::post(function<void()> f) {
+void thread_pool::post(boost::function<void()> f) {
   pimpl->post(f);
 }
 
@@ -115,10 +115,7 @@ thread_pool::~thread_pool() {
   delete pimpl;
 }
 
-} /* utils */
+}  // namespace utils
+}  // namespace network
   
-} /* network */
-  
-} /* boost */
-
-#endif /* BOOST_NETWORK_UTILS_THREAD_POOL_IPP_20111021 */
+#endif /* NETWORK_UTILS_THREAD_POOL_IPP_20111021 */

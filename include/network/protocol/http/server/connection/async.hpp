@@ -1,11 +1,11 @@
-#ifndef BOOST_NETWORK_PROTOCOL_HTTP_SERVER_CONNECTION_ASYNC_HPP_20101027
-#define BOOST_NETWORK_PROTOCOL_HTTP_SERVER_CONNECTION_ASYNC_HPP_20101027
-
 // Copyright 2010-2012 Dean Michael Berris <dberris@google.com>
 // Copyright 2012 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
+
+#ifndef NETWORK_PROTOCOL_HTTP_SERVER_CONNECTION_ASYNC_HPP_20101027
+#define NETWORK_PROTOCOL_HTTP_SERVER_CONNECTION_ASYNC_HPP_20101027
 
 #include <boost/throw_exception.hpp>
 #include <boost/scope_exit.hpp>
@@ -33,12 +33,9 @@
 #include <list>
 #include <vector>
 #include <iterator>
-#ifdef BOOST_NETWORK_NO_LIB
-#include <network/protocol/http/server/impl/parsers.ipp>
-#endif
 #include <network/constants.hpp>
 
-#ifndef BOOST_NETWORK_HTTP_SERVER_CONNECTION_HEADER_BUFFER_MAX_SIZE
+#ifndef NETWORK_HTTP_SERVER_CONNECTION_HEADER_BUFFER_MAX_SIZE
 /** Here we define a page's worth of header connection buffer data.
  *  This can be tuned to reduce the memory cost of connections, but this 
  *  default size is set to be friendly to typical service applications.
@@ -50,23 +47,21 @@
  *  the default allocator with the static buffers, it's not guaranteed that
  *  the static buffers will be page-aligned when they are allocated.
  */
-#define BOOST_NETWORK_HTTP_SERVER_CONNECTION_HEADER_BUFFER_MAX_SIZE 4096
-#endif /* BOOST_NETWORK_HTTP_SERVER_CONNECTION_HEADER_BUFFER_MAX_SIZE */
+#define NETWORK_HTTP_SERVER_CONNECTION_HEADER_BUFFER_MAX_SIZE 4096
+#endif /* NETWORK_HTTP_SERVER_CONNECTION_HEADER_BUFFER_MAX_SIZE */
 
-#ifndef BOOST_NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE
+#ifndef NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE
 /** Here we're making the assumption again that the page size of the system
  *  is 4096 and that it's better to have page-aligned chunks when creating
  *  buffers for memory use efficiency.
  */
-#define BOOST_NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE 4096uL
+#define NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE 4096uL
 #endif
 
-namespace boost { namespace network { namespace http {
+namespace network { namespace http {
 
-#ifndef BOOST_NETWORK_NO_LIB
-  extern void parse_version(std::string const & partial_parsed, fusion::tuple<uint8_t,uint8_t> & version_pair);
+  extern void parse_version(std::string const & partial_parsed, boost::fusion::tuple<uint8_t,uint8_t> & version_pair);
   extern void parse_headers(std::string const & input, std::vector<std::pair<std::string,std::string> > & container);
-#endif
 
   class async_server_connection : public boost::enable_shared_from_this<async_server_connection> {
    public:
@@ -92,7 +87,7 @@ namespace boost { namespace network { namespace http {
       };
 
       typedef std::string string_type;
-      typedef shared_ptr<async_server_connection> connection_ptr;
+      typedef boost::shared_ptr<async_server_connection> connection_ptr;
 
   private:
       static char const * status_message(status_t status) {
@@ -143,8 +138,8 @@ namespace boost { namespace network { namespace http {
   public:
 
       async_server_connection(
-          asio::io_service & io_service
-          , function<void(request const &, connection_ptr)> handler
+          boost::asio::io_service & io_service
+          , boost::function<void(request const &, connection_ptr)> handler
           , utils::thread_pool & thread_pool
           )
       : socket_(io_service)
@@ -153,14 +148,14 @@ namespace boost { namespace network { namespace http {
       , thread_pool_(thread_pool)
       , headers_already_sent(false)
       , headers_in_progress(false)
-      , headers_buffer(BOOST_NETWORK_HTTP_SERVER_CONNECTION_HEADER_BUFFER_MAX_SIZE)
+      , headers_buffer(NETWORK_HTTP_SERVER_CONNECTION_HEADER_BUFFER_MAX_SIZE)
       {
           new_start = read_buffer_.begin();
       }
 
       ~async_server_connection() throw () {
           boost::system::error_code ignored;
-          socket_.shutdown(asio::ip::tcp::socket::shutdown_receive, ignored);
+          socket_.shutdown(boost::asio::ip::tcp::socket::shutdown_receive, ignored);
       }
 
       /** Function: template <class Range> set_headers(Range headers)
@@ -232,7 +227,7 @@ namespace boost { namespace network { namespace http {
       }
 
       template <class Range, class Callback>
-      typename disable_if<is_base_of<asio::const_buffer, typename Range::value_type>, void>::type
+      typename boost::disable_if<boost::is_base_of<boost::asio::const_buffer, typename Range::value_type>, void>::type
       write(Range const & range, Callback const & callback) {
           lock_guard lock(headers_mutex);
           if (error_encountered) boost::throw_exception(boost::system::system_error(*error_encountered));
@@ -240,17 +235,17 @@ namespace boost { namespace network { namespace http {
       }
 
       template <class ConstBufferSeq, class Callback>
-      typename enable_if<is_base_of<asio::const_buffer, typename ConstBufferSeq::value_type>, void>::type
+      typename boost::enable_if<boost::is_base_of<boost::asio::const_buffer, typename ConstBufferSeq::value_type>, void>::type
       write(ConstBufferSeq const & seq, Callback const & callback)
       {
           write_vec_impl(seq, callback, shared_array_list(), shared_buffers());
       }
 
   private:
-      typedef boost::array<char, BOOST_NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE> buffer_type;
+      typedef boost::array<char, NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE> buffer_type;
 
   public:
-      typedef iterator_range<buffer_type::const_iterator> input_range;
+      typedef boost::iterator_range<buffer_type::const_iterator> input_range;
       typedef boost::function<void(input_range, boost::system::error_code, std::size_t, connection_ptr)> read_callback_function;
 
       void read(read_callback_function callback) {
@@ -271,25 +266,25 @@ namespace boost { namespace network { namespace http {
           }
 
           socket().async_read_some(
-              asio::buffer(read_buffer_)
+              boost::asio::buffer(read_buffer_)
               , strand.wrap(
                   boost::bind(
                       &async_server_connection::wrap_read_handler
                       , async_server_connection::shared_from_this()
                       , callback
-                      , asio::placeholders::error, asio::placeholders::bytes_transferred)));
+                      , boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred)));
       }
 
-      asio::ip::tcp::socket & socket()    { return socket_;               }
+      boost::asio::ip::tcp::socket & socket()    { return socket_;               }
       utils::thread_pool & thread_pool()  { return thread_pool_;          }
       bool has_error()                    { return (!!error_encountered); }
-      optional<boost::system::system_error> error()
+      boost::optional<boost::system::system_error> error()
                                           { return error_encountered;     }
 
   private:
 
       void wrap_read_handler(read_callback_function callback, boost::system::error_code const & ec, std::size_t bytes_transferred) {
-          if (ec) error_encountered = in_place<boost::system::system_error>(ec);
+          if (ec) error_encountered = boost::in_place<boost::system::system_error>(ec);
           buffer_type::const_iterator data_start = read_buffer_.begin()
                                      ,data_end   = read_buffer_.begin();
           std::advance(data_end, bytes_transferred);
@@ -303,22 +298,22 @@ namespace boost { namespace network { namespace http {
       }
 
       void default_error(boost::system::error_code const & ec) {
-          error_encountered = in_place<boost::system::system_error>(ec);
+          error_encountered = boost::in_place<boost::system::system_error>(ec);
       }
 
-      typedef boost::array<char, BOOST_NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE> array;
-      typedef std::list<shared_ptr<array> > array_list;
+      typedef boost::array<char, NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE> array;
+      typedef std::list<boost::shared_ptr<array> > array_list;
       typedef boost::shared_ptr<array_list> shared_array_list;
-      typedef boost::shared_ptr<std::vector<asio::const_buffer> > shared_buffers;
+      typedef boost::shared_ptr<std::vector<boost::asio::const_buffer> > shared_buffers;
       typedef boost::lock_guard<boost::recursive_mutex> lock_guard;
       typedef std::list<boost::function<void()> > pending_actions_list;
 
-      asio::ip::tcp::socket socket_;
-      asio::io_service::strand strand;
-      function<void(request const &, connection_ptr)> handler;
+      boost::asio::ip::tcp::socket socket_;
+      boost::asio::io_service::strand strand;
+      boost::function<void(request const &, connection_ptr)> handler;
       utils::thread_pool & thread_pool_;
       volatile bool headers_already_sent, headers_in_progress;
-      asio::streambuf headers_buffer;
+      boost::asio::streambuf headers_buffer;
 
       boost::recursive_mutex headers_mutex;
       buffer_type read_buffer_;
@@ -327,7 +322,7 @@ namespace boost { namespace network { namespace http {
       request request_;
       buffer_type::iterator new_start, data_end;
       std::string partial_parsed;
-      optional<boost::system::system_error> error_encountered;
+      boost::optional<boost::system::system_error> error_encountered;
       pending_actions_list pending_actions;
 
       friend class async_server_impl;
@@ -346,7 +341,7 @@ namespace boost { namespace network { namespace http {
 
       void read_more(state_t state) {
           socket_.async_read_some(
-              asio::buffer(read_buffer_)
+              boost::asio::buffer(read_buffer_)
               , strand.wrap(
                   boost::bind(
                       &async_server_connection::handle_read_data,
@@ -361,15 +356,15 @@ namespace boost { namespace network { namespace http {
 
       void handle_read_data(state_t state, boost::system::error_code const & ec, std::size_t bytes_transferred) {
           if (!ec) {
-              logic::tribool parsed_ok;
-              iterator_range<buffer_type::iterator> result_range, input_range;
+              boost::logic::tribool parsed_ok;
+              boost::iterator_range<buffer_type::iterator> result_range, input_range;
               data_end = read_buffer_.begin();
               std::advance(data_end, bytes_transferred);
               switch (state) {
                   case method:
                       input_range = boost::make_iterator_range(
                           new_start, data_end);
-                      fusion::tie(parsed_ok, result_range) = parser.parse_until(
+                      boost::fusion::tie(parsed_ok, result_range) = parser.parse_until(
                           request_parser::method_done, input_range);
                       if (!parsed_ok) { 
                           client_error();
@@ -379,7 +374,7 @@ namespace boost { namespace network { namespace http {
                         swap(partial_parsed, method);
                         method.append(boost::begin(result_range),
                                       boost::end(result_range));
-                        trim(method);
+                        boost::trim(method);
                         request_.set_method(method);
                         new_start = boost::end(result_range);
                       } else {
@@ -393,7 +388,7 @@ namespace boost { namespace network { namespace http {
                   case uri:
                       input_range = boost::make_iterator_range(
                           new_start, data_end);
-                      fusion::tie(parsed_ok, result_range) = parser.parse_until(
+                      boost::fusion::tie(parsed_ok, result_range) = parser.parse_until(
                           request_parser::uri_done,
                           input_range);
                       if (!parsed_ok) {
@@ -404,7 +399,7 @@ namespace boost { namespace network { namespace http {
                         swap(partial_parsed, destination);
                         destination.append(boost::begin(result_range),
                                            boost::end(result_range));
-                        trim(destination);
+                        boost::trim(destination);
                         request_.set_destination(destination);
                         new_start = boost::end(result_range);
                       } else {
@@ -418,18 +413,18 @@ namespace boost { namespace network { namespace http {
                   case version:
                       input_range = boost::make_iterator_range(
                           new_start, data_end);
-                      fusion::tie(parsed_ok, result_range) = parser.parse_until(
+                      boost::fusion::tie(parsed_ok, result_range) = parser.parse_until(
                           request_parser::version_done,
                           input_range);
                       if (!parsed_ok) {
                           client_error();
                           break;
                       } else if (parsed_ok == true) {
-                          fusion::tuple<uint8_t, uint8_t> version_pair;
+                          boost::fusion::tuple<uint8_t, uint8_t> version_pair;
                           partial_parsed.append(boost::begin(result_range), boost::end(result_range));
                           parse_version(partial_parsed, version_pair);
-                          request_.set_version_major(fusion::get<0>(version_pair));
-                          request_.set_version_minor(fusion::get<1>(version_pair));
+                          request_.set_version_major(boost::fusion::get<0>(version_pair));
+                          request_.set_version_minor(boost::fusion::get<1>(version_pair));
                           new_start = boost::end(result_range);
                           partial_parsed.clear();
                       } else {
@@ -443,7 +438,7 @@ namespace boost { namespace network { namespace http {
                   case headers:
                       input_range = boost::make_iterator_range(
                           new_start, data_end);
-                      fusion::tie(parsed_ok, result_range) = parser.parse_until(
+                      boost::fusion::tie(parsed_ok, result_range) = parser.parse_until(
                           request_parser::headers_done,
                           input_range);
                       if (!parsed_ok) {
@@ -464,7 +459,7 @@ namespace boost { namespace network { namespace http {
                           thread_pool().post(
                               boost::bind(
                                   handler,
-                                  cref(request_),
+                                  boost::cref(request_),
                                   async_server_connection::shared_from_this()));
                           return;
                       } else {
@@ -480,7 +475,7 @@ namespace boost { namespace network { namespace http {
                       std::abort();
               }
           } else {
-              error_encountered = in_place<boost::system::system_error>(ec);
+              error_encountered = boost::in_place<boost::system::system_error>(ec);
           }
       }
 
@@ -488,24 +483,24 @@ namespace boost { namespace network { namespace http {
           static char const * bad_request = 
               "HTTP/1.0 400 Bad Request\r\nConnection: close\r\nContent-Type: text/plain\r\nContent-Length: 12\r\n\r\nBad Request.";
 
-          asio::async_write(
+          boost::asio::async_write(
               socket()
-              , asio::buffer(bad_request, strlen(bad_request))
+              , boost::asio::buffer(bad_request, strlen(bad_request))
               , strand.wrap(
                   boost::bind(
                       &async_server_connection::client_error_sent
                       , async_server_connection::shared_from_this()
-                      , asio::placeholders::error
-                      , asio::placeholders::bytes_transferred)));
+                      , boost::asio::placeholders::error
+                      , boost::asio::placeholders::bytes_transferred)));
       }
 
       void client_error_sent(boost::system::error_code const & ec, std::size_t bytes_transferred) {
           if (!ec) {
               boost::system::error_code ignored;
-              socket().shutdown(asio::ip::tcp::socket::shutdown_both, ignored);
+              socket().shutdown(boost::asio::ip::tcp::socket::shutdown_both, ignored);
               socket().close(ignored);
           } else {
-              error_encountered = in_place<boost::system::system_error>(ec);
+              error_encountered = boost::in_place<boost::system::system_error>(ec);
           }
       }
 
@@ -514,7 +509,7 @@ namespace boost { namespace network { namespace http {
       void write_headers_only(boost::function<void()> callback) {
           if (headers_in_progress) return;
           headers_in_progress = true;
-          asio::async_write(
+          boost::asio::async_write(
               socket()
               , headers_buffer
               , strand.wrap(
@@ -522,8 +517,8 @@ namespace boost { namespace network { namespace http {
                       &async_server_connection::handle_write_headers
                       , async_server_connection::shared_from_this()
                       , callback
-                      , asio::placeholders::error
-                      , asio::placeholders::bytes_transferred)));
+                      , boost::asio::placeholders::error
+                      , boost::asio::placeholders::bytes_transferred)));
       }
 
       void handle_write_headers(boost::function<void()> callback, boost::system::error_code const & ec, std::size_t bytes_transferred) {
@@ -539,7 +534,7 @@ namespace boost { namespace network { namespace http {
               }
               pending_actions_list().swap(pending_actions);
           } else {
-              error_encountered = in_place<boost::system::system_error>(ec);
+              error_encountered = boost::in_place<boost::system::system_error>(ec);
           }
       }
 
@@ -570,11 +565,11 @@ namespace boost { namespace network { namespace http {
           //
 
           static std::size_t const connection_buffer_size =
-              BOOST_NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE;
+              NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE;
           shared_array_list temporaries = 
               boost::make_shared<array_list>();
           shared_buffers buffers = 
-              boost::make_shared<std::vector<asio::const_buffer> >(0);
+              boost::make_shared<std::vector<boost::asio::const_buffer> >(0);
 
           std::size_t range_size = boost::distance(range);
           buffers->reserve(
@@ -588,13 +583,13 @@ namespace boost { namespace network { namespace http {
               , end  = boost::end(range);
           while (slice_size != 0) {
               using boost::adaptors::sliced;
-              shared_ptr<array> new_array = make_shared<array>();
+              boost::shared_ptr<array> new_array = boost::make_shared<array>();
               boost::copy(
                   range | sliced(0,slice_size)
                   , new_array->begin()
                   );
               temporaries->push_back(new_array);
-              buffers->push_back(asio::buffer(new_array->data(), slice_size));
+              buffers->push_back(boost::asio::buffer(new_array->data(), slice_size));
               std::advance(start, slice_size);
               range = boost::make_iterator_range(start, end);
               range_size = boost::distance(range);
@@ -633,7 +628,7 @@ namespace boost { namespace network { namespace http {
               return;
           }
 
-          asio::async_write(
+          boost::asio::async_write(
                socket_
               ,seq
               ,boost::bind(
@@ -642,17 +637,13 @@ namespace boost { namespace network { namespace http {
                   ,callback_function
                   ,temporaries
                   ,buffers
-                  ,asio::placeholders::error
-                  ,asio::placeholders::bytes_transferred)
+                  ,boost::asio::placeholders::error
+                  ,boost::asio::placeholders::bytes_transferred)
           );
       }
   };
   
-} /* http */
+}  // namespace http
+}  // namespace network
   
-} /* network */
-  
-} /* boost */
-
-#endif /* BOOST_NETWORK_PROTOCOL_HTTP_SERVER_CONNECTION_HPP_20101027 */
-
+#endif /* NETWORK_PROTOCOL_HTTP_SERVER_CONNECTION_HPP_20101027 */

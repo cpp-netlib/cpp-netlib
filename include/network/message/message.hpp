@@ -1,11 +1,11 @@
-#ifndef BOOST_NETWORK_MESSAGE_MESSAGE_HPP_20111021
-#define BOOST_NETWORK_MESSAGE_MESSAGE_HPP_20111021
-
 // Copyright 2011 Dean Michael Berris (dberris@google.com).
 // Copyright 2011 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
+
+#ifndef NETWORK_MESSAGE_MESSAGE_HPP_20111021
+#define NETWORK_MESSAGE_MESSAGE_HPP_20111021
 
 #include <string>
 #include <map>
@@ -13,15 +13,14 @@
 #include <network/message/message_base.hpp>
 #include <boost/shared_container_iterator.hpp>
 
-namespace boost { namespace network {
+namespace network {
 
 struct message_pimpl;
 
-/** The common message type.
- */
+// The common message type.
 struct message : message_base {
   // Nested types
-  typedef iterator_range<
+  typedef boost::iterator_range<
     std::multimap<std::string, std::string>::const_iterator>
     headers_range;
 
@@ -46,16 +45,16 @@ struct message : message_base {
   virtual void get_destination(std::string & destination) const;
   virtual void get_source(std::string & source) const;
   virtual void get_headers(
-      function<void(std::string const &, std::string const &)> inserter) const;
+      boost::function<void(std::string const &, std::string const &)> inserter) const;
   virtual void get_headers(
       std::string const & name,
-      function<void(std::string const &, std::string const &)> inserter) const;
+      boost::function<void(std::string const &, std::string const &)> inserter) const;
   virtual void get_headers(
-      function<bool(std::string const &, std::string const &)> predicate,
-      function<void(std::string const &, std::string const &)> inserter) const;
+      boost::function<bool(std::string const &, std::string const &)> predicate,
+      boost::function<void(std::string const &, std::string const &)> inserter) const;
   virtual void get_body(std::string & body) const;
   virtual void get_body(
-      function<void(iterator_range<char const *>)> chunk_reader,
+      boost::function<void(boost::iterator_range<char const *>)> chunk_reader,
       size_t size) const;
 
   void swap(message & other);
@@ -76,12 +75,6 @@ message_base & operator<< (message_base & msg, Directive directive) {
   return msg;
 }
 
-} /* network */
+}  // namespace network
 
-} /* boost */
-
-#ifdef BOOST_NETWORK_NO_LIB
-#include <network/message/message.ipp>
-#endif
-
-#endif /* BOOST_NETWORK_MESSAGE_MESSAGE_HPP_20111021 */
+#endif /* NETWORK_MESSAGE_MESSAGE_HPP_20111021 */

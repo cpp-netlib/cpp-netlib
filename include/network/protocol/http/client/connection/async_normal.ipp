@@ -1,11 +1,11 @@
-#ifndef BOOST_NETWORK_PROTOCOL_HTTP_CLIENT_CONNECTION_ASYNC_NORMAL_IPP_20111123
-#define BOOST_NETWORK_PROTOCOL_HTTP_CLIENT_CONNECTION_ASYNC_NORMAL_IPP_20111123
-
 // Copyright 2011 Dean Michael Berris <dberris@google.com>.
 // Copyright 2011 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
+
+#ifndef NETWORK_PROTOCOL_HTTP_CLIENT_CONNECTION_ASYNC_NORMAL_IPP_20111123
+#define NETWORK_PROTOCOL_HTTP_CLIENT_CONNECTION_ASYNC_NORMAL_IPP_20111123
 
 #include <boost/asio/placeholders.hpp>
 #include <network/protocol/http/client/connection/async_normal.hpp>
@@ -17,11 +17,11 @@
 #include <network/protocol/http/impl/access.hpp>
 #include <boost/asio/strand.hpp>
 #include <network/detail/debug.hpp>
-#ifdef BOOST_NETWORK_ENABLE_HTTPS
+#ifdef NETWORK_ENABLE_HTTPS
 #include <boost/asio/ssl/error.hpp>
 #endif
 
-namespace boost { namespace network { namespace http {
+namespace network { namespace http {
 
 namespace placeholders = boost::asio::placeholders;
 
@@ -33,16 +33,16 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
   typedef http_async_connection_pimpl this_type;
 
   http_async_connection_pimpl(
-    shared_ptr<resolver_delegate> resolver_delegate,
-    shared_ptr<connection_delegate> connection_delegate,
-    asio::io_service & io_service,
+    boost::shared_ptr<resolver_delegate> resolver_delegate,
+    boost::shared_ptr<connection_delegate> connection_delegate,
+    boost::asio::io_service & io_service,
     bool follow_redirect)
   :
         follow_redirect_(follow_redirect),
         request_strand_(io_service),
         resolver_delegate_(resolver_delegate),
         connection_delegate_(connection_delegate) {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::http_async_connection_pimpl(...)");
+    NETWORK_MESSAGE("http_async_connection_pimpl::http_async_connection_pimpl(...)");
   }
 
   // This is the main entry point for the connection/request pipeline. We're
@@ -53,7 +53,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                  bool get_body,
                  body_callback_function_type callback,
                  request_options const &options) {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::start(...)");
+    NETWORK_MESSAGE("http_async_connection_pimpl::start(...)");
     response response_;
     this->init_response(response_);
     // Use HTTP/1.1 -- at some point we might want to implement a different
@@ -62,9 +62,9 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     linearize(request, method, 1, 1,
       std::ostreambuf_iterator<char>(&command_streambuf));
     this->method = method;
-    BOOST_NETWORK_MESSAGE("method: " << this->method);
+    NETWORK_MESSAGE("method: " << this->method);
     boost::uint16_t port_ = port(request);
-    BOOST_NETWORK_MESSAGE("port: " << port_);
+    NETWORK_MESSAGE("port: " << port_);
     this->host_ = host(request);
     resolver_delegate_->resolve(
         this->host_,
@@ -82,7 +82,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
   }
 
   http_async_connection_pimpl * clone() {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::clone()");
+    NETWORK_MESSAGE("http_async_connection_pimpl::clone()");
     return new (std::nothrow) http_async_connection_pimpl(
         this->resolver_delegate_,
         this->connection_delegate_,
@@ -99,7 +99,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
   http_async_connection_pimpl(http_async_connection_pimpl const &); // = delete
 
   void init_response(response &r) {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::init_response(...)");
+    NETWORK_MESSAGE("http_async_connection_pimpl::init_response(...)");
     impl::setter_access accessor;
     accessor.set_source_promise(r, this->source_promise);
     accessor.set_destination_promise(r, this->destination_promise);
@@ -108,12 +108,12 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     accessor.set_version_promise(r, this->version_promise);
     accessor.set_status_promise(r, this->status_promise);
     accessor.set_status_message_promise(r, this->status_message_promise);
-    BOOST_NETWORK_MESSAGE("futures and promises lined up.");
+    NETWORK_MESSAGE("futures and promises lined up.");
   }
 
   void set_errors(boost::system::error_code const & ec) {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::set_errors(...)");
-    BOOST_NETWORK_MESSAGE("error: " << ec);
+    NETWORK_MESSAGE("http_async_connection_pimpl::set_errors(...)");
+    NETWORK_MESSAGE("error: " << ec);
     boost::system::system_error error(ec);
     this->version_promise.set_exception(boost::copy_exception(error));
     this->status_promise.set_exception(boost::copy_exception(error));
@@ -122,7 +122,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     this->source_promise.set_exception(boost::copy_exception(error));
     this->destination_promise.set_exception(boost::copy_exception(error));
     this->body_promise.set_exception(boost::copy_exception(error));
-    BOOST_NETWORK_MESSAGE("promise+future exceptions set.");
+    NETWORK_MESSAGE("promise+future exceptions set.");
   }
 
   void handle_resolved(boost::uint16_t port,
@@ -130,14 +130,14 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                        body_callback_function_type callback,
                        boost::system::error_code const & ec,
                        resolver_iterator_pair endpoint_range) {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::handle_resolved(...)");
+    NETWORK_MESSAGE("http_async_connection_pimpl::handle_resolved(...)");
     if (!ec && !boost::empty(endpoint_range)) {
       // Here we deal with the case that there was no error encountered.
-      BOOST_NETWORK_MESSAGE("resolved endpoint successfully");
+      NETWORK_MESSAGE("resolved endpoint successfully");
       resolver_iterator iter = boost::begin(endpoint_range);
-      BOOST_NETWORK_MESSAGE("trying connection to: "
+      NETWORK_MESSAGE("trying connection to: "
                             << iter->endpoint().address() << ":" << port);
-      asio::ip::tcp::endpoint endpoint(iter->endpoint().address(), port);
+      boost::asio::ip::tcp::endpoint endpoint(iter->endpoint().address(), port);
       connection_delegate_->connect(
           endpoint,
           this->host_,
@@ -152,7 +152,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                                  resolver_iterator()),
                   placeholders::error)));
     } else {
-      BOOST_NETWORK_MESSAGE("error encountered while resolving.");
+      NETWORK_MESSAGE("error encountered while resolving.");
       set_errors(ec ? ec : boost::asio::error::host_not_found);
     }
   }
@@ -162,11 +162,11 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                         body_callback_function_type callback,
                         resolver_iterator_pair endpoint_range,
                         boost::system::error_code const & ec) {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::handle_connected(...)");
+    NETWORK_MESSAGE("http_async_connection_pimpl::handle_connected(...)");
     if (!ec) {
-      BOOST_NETWORK_MESSAGE("connected successfully");
+      NETWORK_MESSAGE("connected successfully");
       BOOST_ASSERT(connection_delegate_.get() != 0);
-      BOOST_NETWORK_MESSAGE("scheduling write...");
+      NETWORK_MESSAGE("scheduling write...");
       connection_delegate_->write(command_streambuf,
                        request_strand_.wrap(
                            boost::bind(
@@ -177,11 +177,11 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                                placeholders::error,
                                placeholders::bytes_transferred)));
     } else {
-      BOOST_NETWORK_MESSAGE("connection unsuccessful");
+      NETWORK_MESSAGE("connection unsuccessful");
       if (!boost::empty(endpoint_range)) {
         resolver_iterator iter = boost::begin(endpoint_range);
-        BOOST_NETWORK_MESSAGE("trying: " << iter->endpoint().address() << ":" << port);
-        asio::ip::tcp::endpoint endpoint(iter->endpoint().address(), port);
+        NETWORK_MESSAGE("trying: " << iter->endpoint().address() << ":" << port);
+        boost::asio::ip::tcp::endpoint endpoint(iter->endpoint().address(), port);
         connection_delegate_->connect(endpoint,
                            this->host_,
                            request_strand_.wrap(
@@ -208,9 +208,9 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                            body_callback_function_type callback,
                            boost::system::error_code const & ec,
                            std::size_t bytes_transferred) {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::handle_sent_request(...)");
+    NETWORK_MESSAGE("http_async_connection_pimpl::handle_sent_request(...)");
     if (!ec) {
-      BOOST_NETWORK_MESSAGE("request sent successfuly; scheduling partial read...");
+      NETWORK_MESSAGE("request sent successfuly; scheduling partial read...");
       connection_delegate_->read_some(
           boost::asio::mutable_buffers_1(this->part.c_array(),
                                          this->part.size()),
@@ -221,33 +221,33 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                           placeholders::error,
                           placeholders::bytes_transferred)));
     } else {
-      BOOST_NETWORK_MESSAGE("request sent unsuccessfully; setting errors");
+      NETWORK_MESSAGE("request sent unsuccessfully; setting errors");
       set_errors(ec);
     }
   }
 
   void handle_received_data(state_t state, bool get_body, body_callback_function_type callback, boost::system::error_code const & ec, std::size_t bytes_transferred) {
-    BOOST_NETWORK_MESSAGE("http_async_connection_pimpl::handle_received_data(...)");
+    NETWORK_MESSAGE("http_async_connection_pimpl::handle_received_data(...)");
     // Okay, there's some weirdness with Boost.Asio's handling of SSL errors
     // so we need to do some acrobatics to make sure that we're handling the
     // short-read errors correctly. This is such a PITA that we have to deal
     // with this here.
     static long short_read_error = 335544539;
     bool is_short_read_error =
-#ifdef BOOST_NETWORK_ENABLE_HTTPS
-        ec.category() == asio::error::ssl_category &&
+#ifdef NETWORK_ENABLE_HTTPS
+        ec.category() == boost::asio::error::ssl_category &&
         ec.value() == short_read_error
 #else
         false
 #endif
         ;
     if (!ec || ec == boost::asio::error::eof || is_short_read_error) {
-      BOOST_NETWORK_MESSAGE("processing data chunk, no error encountered so far...");
-      logic::tribool parsed_ok;
+      NETWORK_MESSAGE("processing data chunk, no error encountered so far...");
+      boost::logic::tribool parsed_ok;
       size_t remainder;
       switch(state) {
         case version:
-          BOOST_NETWORK_MESSAGE("parsing version...");
+          NETWORK_MESSAGE("parsing version...");
           parsed_ok =
               this->parse_version(request_strand_.wrap(
                                       boost::bind(
@@ -259,7 +259,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                                   bytes_transferred);
           if (!parsed_ok || indeterminate(parsed_ok)) return;
         case status:
-          BOOST_NETWORK_MESSAGE("parsing status...");
+          NETWORK_MESSAGE("parsing status...");
           parsed_ok =
               this->parse_status(request_strand_.wrap(
                                      boost::bind(
@@ -271,7 +271,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                                  bytes_transferred);
           if (!parsed_ok || indeterminate(parsed_ok)) return;
         case status_message:
-          BOOST_NETWORK_MESSAGE("parsing status message...");
+          NETWORK_MESSAGE("parsing status message...");
           parsed_ok =
             this->parse_status_message(
               request_strand_.wrap(
@@ -286,12 +286,12 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
               );
           if (!parsed_ok || indeterminate(parsed_ok)) return;
         case headers:
-          BOOST_NETWORK_MESSAGE("parsing headers...");
+          NETWORK_MESSAGE("parsing headers...");
           // In the following, remainder is the number of bytes that remain
           // in the buffer. We need this in the body processing to make sure
           // that the data remaining in the buffer is dealt with before
           // another call to get more data for the body is scheduled.
-          fusion::tie(parsed_ok, remainder) =
+          boost::fusion::tie(parsed_ok, remainder) =
             this->parse_headers(
               request_strand_.wrap(
                 boost::bind(
@@ -307,7 +307,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
           if (!parsed_ok || indeterminate(parsed_ok)) return;
 
           if (!get_body) {
-            BOOST_NETWORK_MESSAGE("not getting body...");
+            NETWORK_MESSAGE("not getting body...");
             // We short-circuit here because the user does not
             // want to get the body (in the case of a HEAD
             // request).
@@ -316,12 +316,12 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
             this->source_promise.set_value("");
             this->part.assign('\0');
             this->response_parser_.reset();
-            BOOST_NETWORK_MESSAGE("processing done.");
+            NETWORK_MESSAGE("processing done.");
             return;
           }
 
           if (callback) {
-            BOOST_NETWORK_MESSAGE("callback provided, processing body...");
+            NETWORK_MESSAGE("callback provided, processing body...");
             // Here we deal with the spill-over data from the
             // headers processing. This means the headers data
             // has already been parsed appropriately and we're
@@ -339,7 +339,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
 
             // The invocation of the callback is synchronous to allow us to
             // wait before scheduling another read.
-            callback(make_iterator_range(begin, end), ec);
+            callback(boost::make_iterator_range(begin, end), ec);
 
             connection_delegate_->read_some(
                 boost::asio::mutable_buffers_1(this->part.c_array(),
@@ -353,7 +353,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                                 placeholders::error,
                                 placeholders::bytes_transferred)));
           } else {
-            BOOST_NETWORK_MESSAGE("no callback provided, appending to body...");
+            NETWORK_MESSAGE("no callback provided, appending to body...");
             // Here we handle the body data ourself and append to an
             // ever-growing string buffer.
             this->parse_body(
@@ -369,15 +369,15 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
           }
           return;
         case body:
-          BOOST_NETWORK_MESSAGE("parsing body...");
+          NETWORK_MESSAGE("parsing body...");
           if (ec == boost::asio::error::eof || is_short_read_error) {
-            BOOST_NETWORK_MESSAGE("end of the line.");
+            NETWORK_MESSAGE("end of the line.");
             // Here we're handling the case when the connection has been
             // closed from the server side, or at least that the end of file
             // has been reached while reading the socket. This signals the end
             // of the body processing chain.
             if (callback) {
-              BOOST_NETWORK_MESSAGE("callback provided, invoking callback...");
+              NETWORK_MESSAGE("callback provided, invoking callback...");
               buffer_type::const_iterator begin =
                   this->part.begin(),
                   end = begin;
@@ -386,9 +386,9 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
               // We call the callback function synchronously passing the error
               // condition (in this case, end of file) so that it can handle
               // it appropriately.
-              callback(make_iterator_range(begin, end), ec);
+              callback(boost::make_iterator_range(begin, end), ec);
             } else {
-              BOOST_NETWORK_MESSAGE("no callback provided, appending to body...");
+              NETWORK_MESSAGE("no callback provided, appending to body...");
               std::string body_string;
               std::swap(body_string, this->partial_parsed);
               body_string.append(
@@ -403,18 +403,18 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
             this->part.assign('\0');
             this->response_parser_.reset();
           } else {
-            BOOST_NETWORK_MESSAGE("connection still active...");
+            NETWORK_MESSAGE("connection still active...");
             // This means the connection has not been closed yet and we want to get more
             // data.
             if (callback) {
-              BOOST_NETWORK_MESSAGE("callback provided, invoking callback...");
+              NETWORK_MESSAGE("callback provided, invoking callback...");
               // Here we have a body_handler callback. Let's invoke the
               // callback from here and make sure we're getting more data
               // right after.
               buffer_type::const_iterator begin = this->part.begin();
               buffer_type::const_iterator end = begin;
               std::advance(end, bytes_transferred);
-              callback(make_iterator_range(begin, end), ec);
+              callback(boost::make_iterator_range(begin, end), ec);
               connection_delegate_->read_some(
                   boost::asio::mutable_buffers_1(
                       this->part.c_array(),
@@ -429,7 +429,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                           placeholders::error,
                           placeholders::bytes_transferred)));
             } else {
-              BOOST_NETWORK_MESSAGE("no callback provided, appending to body...");
+              NETWORK_MESSAGE("no callback provided, appending to body...");
               // Here we don't have a body callback. Let's
               // make sure that we deal with the remainder
               // from the headers part in case we do have data
@@ -452,7 +452,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
       }
     } else {
       boost::system::system_error error(ec);
-      BOOST_NETWORK_MESSAGE("error encountered: " << error.what() << " (" << ec << ")");
+      NETWORK_MESSAGE("error encountered: " << error.what() << " (" << ec << ")");
       this->source_promise.set_exception(boost::copy_exception(error));
       this->destination_promise.set_exception(boost::copy_exception(error));
       switch (state) {
@@ -473,7 +473,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     }
   }
 
-#ifdef BOOST_NETWORK_DEBUG
+#ifdef NETWORK_DEBUG
   struct debug_escaper {
     std::string & string;
     explicit debug_escaper(std::string & string_)
@@ -481,7 +481,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     debug_escaper(debug_escaper const & other)
       : string(other.string) {}
     void operator()( std::string::value_type input) {
-      if (!algorithm::is_print()(input)) {
+      if (!boost::algorithm::is_print()(input)) {
         std::ostringstream escaped_stream;
         if (input == '\r') {
           string.append("\\r");
@@ -511,17 +511,17 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     }
   };
 
-  logic::tribool parse_version(
-      function<void(system::error_code, size_t)> callback,
+  boost::logic::tribool parse_version(
+      boost::function<void(boost::system::error_code, size_t)> callback,
       size_t bytes) {
-    logic::tribool parsed_ok;
+    boost::logic::tribool parsed_ok;
     part_begin = part.begin();
     buffer_type::const_iterator part_end = part.begin();
     std::advance(part_end, bytes);
     boost::iterator_range<buffer_type::const_iterator>
       result_range,
       input_range = boost::make_iterator_range(part_begin, part_end);
-    fusion::tie(parsed_ok, result_range) = response_parser_.parse_until(
+    boost::fusion::tie(parsed_ok, result_range) = response_parser_.parse_until(
       response_parser::http_version_done,
       input_range);
     if (parsed_ok == true) {
@@ -529,15 +529,15 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
       std::swap(version, partial_parsed);
       version.append(boost::begin(result_range),
                boost::end(result_range));
-      algorithm::trim(version);
+      boost::algorithm::trim(version);
       version_promise.set_value(version);
       part_begin = boost::end(result_range);
     } else if (parsed_ok == false) {
-#ifdef BOOST_NETWORK_DEBUG
+#ifdef NETWORK_DEBUG
       std::string escaped;
       debug_escaper escaper(escaped);
       std::for_each(part_begin, part_end, escaper);
-      BOOST_NETWORK_MESSAGE("[parser:"
+      NETWORK_MESSAGE("[parser:"
                   << response_parser_.state()
                   << "] buffer contents: \""
                   << escaped
@@ -566,16 +566,16 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     return parsed_ok;
   }
     
-  logic::tribool parse_status(
-      function<void(system::error_code, size_t)> callback,
+  boost::logic::tribool parse_status(
+      boost::function<void(boost::system::error_code, size_t)> callback,
       size_t bytes) {
-    logic::tribool parsed_ok;
+    boost::logic::tribool parsed_ok;
      buffer_type::const_iterator part_end = part.begin();
     std::advance(part_end, bytes);
      boost::iterator_range< buffer_type::const_iterator>
       result_range,
       input_range = boost::make_iterator_range(part_begin, part_end);
-    fusion::tie(parsed_ok, result_range) = response_parser_.parse_until(
+    boost::fusion::tie(parsed_ok, result_range) = response_parser_.parse_until(
       response_parser::http_status_done,
       input_range);
     if (parsed_ok == true) {
@@ -583,17 +583,17 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
       std::swap(status, partial_parsed);
       status.append(boost::begin(result_range),
               boost::end(result_range));
-      trim(status);
+      boost::trim(status);
       boost::uint16_t status_int =
-        lexical_cast<boost::uint16_t>(status);
+        boost::lexical_cast<boost::uint16_t>(status);
       status_promise.set_value(status_int);
       part_begin = boost::end(result_range);
     } else if (parsed_ok == false) {
-#ifdef BOOST_NETWORK_DEBUG
+#ifdef NETWORK_DEBUG
       std::string escaped;
       debug_escaper escaper(escaped);
       std::for_each(part_begin, part_end, escaper);
-      BOOST_NETWORK_MESSAGE("[parser:"
+      NETWORK_MESSAGE("[parser:"
                   << response_parser_.state()
                   << "] buffer contents: \""
                   << escaped
@@ -621,16 +621,16 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     return parsed_ok;
   }
 
-  logic::tribool parse_status_message(
-      function<void(system::error_code, size_t)> callback,
+  boost::logic::tribool parse_status_message(
+      boost::function<void(boost::system::error_code, size_t)> callback,
       size_t bytes) {
-    logic::tribool parsed_ok;
+    boost::logic::tribool parsed_ok;
      buffer_type::const_iterator part_end = part.begin();
     std::advance(part_end, bytes);
      boost::iterator_range< buffer_type::const_iterator>
       result_range,
       input_range = boost::make_iterator_range(part_begin, part_end);
-    fusion::tie(parsed_ok, result_range) = response_parser_.parse_until(
+    boost::fusion::tie(parsed_ok, result_range) = response_parser_.parse_until(
       response_parser::http_status_message_done,
       input_range);
     if (parsed_ok == true) {
@@ -638,15 +638,15 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
       std::swap(status_message, partial_parsed);
       status_message.append(boost::begin(result_range),
                   boost::end(result_range));
-      algorithm::trim(status_message);
+      boost::algorithm::trim(status_message);
       status_message_promise.set_value(status_message);
       part_begin = boost::end(result_range);
     } else if (parsed_ok == false) {
-#ifdef BOOST_NETWORK_DEBUG
+#ifdef NETWORK_DEBUG
       std::string escaped;
       debug_escaper escaper(escaped);
       std::for_each(part_begin, part_end, escaper);
-      BOOST_NETWORK_MESSAGE("[parser:"
+      NETWORK_MESSAGE("[parser:"
                   << response_parser_.state()
                   << "] buffer contents: \""
                   << escaped
@@ -676,13 +676,13 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
      boost::iterator_range< std::string::const_iterator>
       input_range = boost::make_iterator_range(headers_part)
       , result_range;
-    logic::tribool parsed_ok;
+    boost::logic::tribool parsed_ok;
     response_parser headers_parser(
       response_parser::http_header_line_done);
     std::multimap<std::string, std::string> headers;
     std::pair<std::string,std::string> header_pair;
     while (!boost::empty(input_range)) {
-      fusion::tie(parsed_ok, result_range) =
+      boost::fusion::tie(parsed_ok, result_range) =
         headers_parser.parse_until(
           response_parser::http_header_colon,
           input_range);
@@ -692,7 +692,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
       header_pair.first = std::string(boost::begin(result_range),
                       boost::end(result_range));
       input_range.advance_begin(boost::distance(result_range));
-      fusion::tie(parsed_ok, result_range) =
+      boost::fusion::tie(parsed_ok, result_range) =
         headers_parser.parse_until(
           response_parser::http_header_line_done,
           input_range);
@@ -700,28 +700,28 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
                        boost::end(result_range));
       input_range.advance_begin(boost::distance(result_range));
 
-      trim(header_pair.first);
+      boost::trim(header_pair.first);
       if (header_pair.first.size() > 1) {
         header_pair.first.erase(
           header_pair.first.size() - 1
         );
       }
-      trim(header_pair.second);
+      boost::trim(header_pair.second);
       headers.insert(header_pair);
     }
     headers_promise.set_value(headers);
   }
 
-  fusion::tuple<logic::tribool, size_t> parse_headers(
-      function<void(system::error_code, size_t)> callback,
+  boost::fusion::tuple<boost::logic::tribool, size_t> parse_headers(
+      boost::function<void(boost::system::error_code, size_t)> callback,
       size_t bytes) {
-    logic::tribool parsed_ok;
+    boost::logic::tribool parsed_ok;
     buffer_type::const_iterator part_end = part.begin();
     std::advance(part_end, bytes);
     boost::iterator_range<buffer_type::const_iterator>
       result_range,
       input_range = boost::make_iterator_range(part_begin, part_end);
-    fusion::tie(parsed_ok, result_range) = response_parser_.parse_until(
+    boost::fusion::tie(parsed_ok, result_range) = response_parser_.parse_until(
       response_parser::http_headers_done,
       input_range);
     if (parsed_ok == true) {
@@ -734,11 +734,11 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
     } else if (parsed_ok == false) {
       // We want to output the contents of the buffer that caused
       // the error in debug builds.
-#ifdef BOOST_NETWORK_DEBUG
+#ifdef NETWORK_DEBUG
       std::string escaped;
       debug_escaper escaper(escaped);
       std::for_each(part_begin, part_end, escaper);
-      BOOST_NETWORK_MESSAGE("[parser:"
+      NETWORK_MESSAGE("[parser:"
                   << response_parser_.state()
                   << "] buffer contents: \""
                   << escaped
@@ -759,7 +759,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
         callback
         );
     }
-    return fusion::make_tuple(
+    return boost::fusion::make_tuple(
       parsed_ok,
       std::distance(
         boost::end(result_range)
@@ -768,7 +768,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
       );
   }
 
-  void parse_body(function<void(system::error_code, size_t)> callback, size_t bytes) {
+  void parse_body(boost::function<void(boost::system::error_code, size_t)> callback, size_t bytes) {
     // TODO: we should really not use a string for the partial body
     // buffer.
     partial_parsed.append(part_begin, bytes);
@@ -781,8 +781,8 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
 
   bool follow_redirect_;
   boost::asio::io_service::strand request_strand_;
-  shared_ptr<resolver_delegate> resolver_delegate_;
-  shared_ptr<connection_delegate> connection_delegate_;
+  boost::shared_ptr<resolver_delegate> resolver_delegate_;
+  boost::shared_ptr<connection_delegate> connection_delegate_;
   boost::asio::streambuf command_streambuf;
   std::string method;
   response_parser response_parser_;
@@ -793,7 +793,7 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
   boost::promise<std::string> source_promise;
   boost::promise<std::string> destination_promise;
   boost::promise<std::string> body_promise;
-  typedef boost::array<char, BOOST_NETWORK_BUFFER_CHUNK> buffer_type;
+  typedef boost::array<char, NETWORK_BUFFER_CHUNK> buffer_type;
   buffer_type part;
   buffer_type::const_iterator part_begin;
   std::string partial_parsed;
@@ -802,22 +802,22 @@ struct http_async_connection_pimpl : boost::enable_shared_from_this<http_async_c
 
 // END OF PIMPL DEFINITION
 
-http_async_connection::http_async_connection(shared_ptr<resolver_delegate> resolver_delegate,
-                                             shared_ptr<connection_delegate> connection_delegate,
-                                             asio::io_service & io_service,
+http_async_connection::http_async_connection(boost::shared_ptr<resolver_delegate> resolver_delegate,
+                                             boost::shared_ptr<connection_delegate> connection_delegate,
+                                             boost::asio::io_service & io_service,
                                              bool follow_redirects)
 : pimpl(new (std::nothrow) http_async_connection_pimpl(resolver_delegate,
                                                        connection_delegate,
                                                        io_service,
                                                        follow_redirects)) {}
 
-http_async_connection::http_async_connection(shared_ptr<http_async_connection_pimpl> new_pimpl)
+http_async_connection::http_async_connection(boost::shared_ptr<http_async_connection_pimpl> new_pimpl)
 : pimpl(new_pimpl) {}
 
 http_async_connection::~http_async_connection() {}
 
 http_async_connection * http_async_connection::clone() const {
-  shared_ptr<http_async_connection_pimpl> new_pimpl(pimpl->clone());
+  boost::shared_ptr<http_async_connection_pimpl> new_pimpl(pimpl->clone());
   return new (std::nothrow) http_async_connection(new_pimpl);
 }
 
@@ -833,10 +833,7 @@ void http_async_connection::reset() {
   pimpl->reset();  // NOTE: We're not resetting the pimpl, just the internal state.
 }
 
-} /* http */
+}  // namespace http
+}  // namespace network
   
-} /* network */
-  
-} /* boost */
-
-#endif /* BOOST_NETWORK_PROTOCOL_HTTP_CLIENT_CONNECTION_ASYNC_NORMAL_IPP_20111123 */
+#endif /* NETWORK_PROTOCOL_HTTP_CLIENT_CONNECTION_ASYNC_NORMAL_IPP_20111123 */

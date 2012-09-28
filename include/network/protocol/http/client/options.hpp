@@ -4,8 +4,8 @@
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
-#ifndef BOOST_NETWORK_PROTOCOL_HTTP_CLIENT_OPTIONS_HPP
-#define BOOST_NETWORK_PROTOCOL_HTTP_CLIENT_OPTIONS_HPP
+#ifndef NETWORK_PROTOCOL_HTTP_CLIENT_OPTIONS_HPP
+#define NETWORK_PROTOCOL_HTTP_CLIENT_OPTIONS_HPP
 
 #include <list>
 #include <string>
@@ -15,7 +15,8 @@
 #include <network/protocol/http/client/connection_manager.hpp>
 #include <network/protocol/http/client/client_connection.hpp>
 
-namespace boost { namespace network { namespace http {
+namespace network {
+namespace http {
   
   // Forward-declare the pimpl.
   class client_options_pimpl;
@@ -50,8 +51,8 @@ namespace boost { namespace network { namespace http {
     // The default setting when un-set is nullptr, meaning it signals the client
     // implementation that the user doesn't want to use his own io_service
     // instance.
-    client_options& io_service(asio::io_service *io_service);
-    asio::io_service* io_service() const;
+    client_options& io_service(boost::asio::io_service *io_service);
+    boost::asio::io_service* io_service() const;
     
     // The following option determines whether the client should follow
     // HTTP redirects when the implementation encounters them. The default
@@ -82,13 +83,13 @@ namespace boost { namespace network { namespace http {
 
     // The following options provide the connection manager shared pointer that
     // is what the client will use to manage connections.
-    client_options& connection_manager(shared_ptr<http::connection_manager> manager);
-    shared_ptr<http::connection_manager> connection_manager() const;
+    client_options& connection_manager(boost::shared_ptr<http::connection_manager> manager);
+    boost::shared_ptr<http::connection_manager> connection_manager() const;
 
     // The following supports providing the connection factory instance responsible
     // for creating the correct instances of the appropriate connection.
-    client_options& connection_factory(shared_ptr<http::connection_factory> factory);
-    shared_ptr<http::connection_factory> connection_factory() const;
+    client_options& connection_factory(boost::shared_ptr<http::connection_factory> factory);
+    boost::shared_ptr<http::connection_factory> connection_factory() const;
     
     // More options go here...
     
@@ -143,6 +144,5 @@ namespace boost { namespace network { namespace http {
   
 } // namespace http
 } // namespace network
-} // namespace boost
 
-#endif  // BOOST_NETWORK_PROTOCOL_HTTP_CLIENT_OPTIONS_HPP
+#endif  // NETWORK_PROTOCOL_HTTP_CLIENT_OPTIONS_HPP

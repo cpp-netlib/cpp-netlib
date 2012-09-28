@@ -1,16 +1,16 @@
-#ifndef BOOST_NETWORK_PROTOCOL_HTTP_RESPONSE_RESPONSE_HPP_20111021
-#define BOOST_NETWORK_PROTOCOL_HTTP_RESPONSE_RESPONSE_HPP_20111021
-
 // Copyright 2011 Dean Michael Berris (dberris@google.com).
 // Copyright 2011 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
+#ifndef NETWORK_PROTOCOL_HTTP_RESPONSE_RESPONSE_HPP_20111021
+#define NETWORK_PROTOCOL_HTTP_RESPONSE_RESPONSE_HPP_20111021
+
 #include <network/protocol/http/impl/access.hpp>
 #include <network/protocol/http/parser/incremental.hpp>
 
-namespace boost { namespace network { namespace http {
+namespace network { namespace http {
 
 struct response_pimpl;
 
@@ -36,16 +36,16 @@ struct response : response_base {
   virtual void get_destination(std::string & destination) const;
   virtual void get_source(std::string & source) const;
   virtual void get_headers(
-      function<void(std::string const &, std::string const &)> inserter) const;
+      boost::function<void(std::string const &, std::string const &)> inserter) const;
   virtual void get_headers(
       std::string const & name,
-      function<void(std::string const &, std::string const &)> inserter) const;
+      boost::function<void(std::string const &, std::string const &)> inserter) const;
   virtual void get_headers(
-      function<bool(std::string const &, std::string const &)> predicate,
-      function<void(std::string const &, std::string const &)> inserter) const;
+      boost::function<bool(std::string const &, std::string const &)> predicate,
+      boost::function<void(std::string const &, std::string const &)> inserter) const;
   virtual void get_body(std::string & body) const;
   virtual void get_body(
-      function<void(iterator_range<char const *>)> chunk_reader,
+      boost::function<void(boost::iterator_range<char const *>)> chunk_reader,
       size_t size) const;
 
   // From response_base...
@@ -61,13 +61,13 @@ struct response : response_base {
   friend struct impl::setter_access;  // Hide access through accessor class.
   // These methods are unique to the response type which will allow for creating
   // promises that can be set appropriately.
-  void set_version_promise(promise<std::string>&);
-  void set_status_promise(promise<boost::uint16_t>&);
-  void set_status_message_promise(promise<std::string>&);
-  void set_headers_promise(promise<std::multimap<std::string, std::string> >&);
-  void set_source_promise(promise<std::string>&);
-  void set_destination_promise(promise<std::string>&);
-  void set_body_promise(promise<std::string>&);
+  void set_version_promise(boost::promise<std::string>&);
+  void set_status_promise(boost::promise<boost::uint16_t>&);
+  void set_status_message_promise(boost::promise<std::string>&);
+  void set_headers_promise(boost::promise<std::multimap<std::string, std::string> >&);
+  void set_source_promise(boost::promise<std::string>&);
+  void set_destination_promise(boost::promise<std::string>&);
+  void set_body_promise(boost::promise<std::string>&);
 
   response_pimpl *pimpl_;
 };
@@ -95,9 +95,6 @@ response & operator<<(
 }
 
 } // namespace http
-
 } // namespace network
 
-} // namespace boost
-
-#endif /* BOOST_NETWORK_PROTOCOL_HTTP_RESPONSE_RESPONSE_HPP_20111021 */
+#endif /* NETWORK_PROTOCOL_HTTP_RESPONSE_RESPONSE_HPP_20111021 */

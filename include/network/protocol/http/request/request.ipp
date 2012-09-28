@@ -1,21 +1,21 @@
-#ifndef BOOST_NETWORK_PROTOCOL_HTTP_REQUEST_IPP_20110910
-#define BOOST_NETWORK_PROTOCOL_HTTP_REQUEST_IPP_20110910
-
 // Copyright 2011 Dean Michael Berris <dberris@google.com>.
 // Copyright 2011 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
+#ifndef NETWORK_PROTOCOL_HTTP_REQUEST_IPP_20110910
+#define NETWORK_PROTOCOL_HTTP_REQUEST_IPP_20110910
+
 #include <network/protocol/http/request/request.hpp>
 #include <network/protocol/http/request/request_concept.hpp>
 #include <boost/scoped_array.hpp>
 
-#ifdef BOOST_NETWORK_DEBUG
-BOOST_CONCEPT_ASSERT((boost::network::http::ClientRequest<boost::network::http::request>));
+#ifdef NETWORK_DEBUG
+BOOST_CONCEPT_ASSERT((network::http::ClientRequest<network::http::request>));
 #endif
 
-namespace boost { namespace network { namespace http {
+namespace network { namespace http {
 
 struct request_pimpl {
   request_pimpl()
@@ -66,8 +66,8 @@ struct request_pimpl {
     headers_.insert(std::make_pair(name, value));
   }
 
-  void get_headers(function<bool(std::string const &, std::string const &)> predicate,
-                   function<void(std::string const &, std::string const &)> inserter) const {
+  void get_headers(boost::function<bool(std::string const &, std::string const &)> predicate,
+                   boost::function<void(std::string const &, std::string const &)> inserter) const {
     headers_type::const_iterator it = headers_.begin();
     for (; it != headers_.end(); ++it) {
       if (predicate(it->first, it->second)) {
@@ -76,7 +76,7 @@ struct request_pimpl {
     }
   }
 
-  void get_headers(function<void(std::string const &, std::string const &)> inserter) const {
+  void get_headers(boost::function<void(std::string const &, std::string const &)> inserter) const {
     headers_type::const_iterator it = headers_.begin();
     for (; it != headers_.end(); ++it) {
       inserter(it->first, it->second);
@@ -84,7 +84,7 @@ struct request_pimpl {
   }
 
   void get_headers(std::string const &name,
-                   function<void(std::string const &, std::string const &)> inserter) const {
+                   boost::function<void(std::string const &, std::string const &)> inserter) const {
     headers_type::const_iterator it = headers_.begin();
     for (; it != headers_.end(); ++it) {
       if (it->first == name) {
@@ -233,15 +233,15 @@ void request::get_source(std::string & source) const {
   pimpl_->get_source(source);
 }
 
-void request::get_headers(function<void(std::string const &, std::string const &)> inserter) const {
+void request::get_headers(boost::function<void(std::string const &, std::string const &)> inserter) const {
   pimpl_->get_headers(inserter);
 }
 
-void request::get_headers(std::string const & name, function<void(std::string const &, std::string const &)> inserter) const {
+void request::get_headers(std::string const & name, boost::function<void(std::string const &, std::string const &)> inserter) const {
   pimpl_->get_headers(name, inserter);
 }
 
-void request::get_headers(function<bool(std::string const &, std::string const &)> predicate, function<void(std::string const &, std::string const &)> inserter) const {
+void request::get_headers(boost::function<bool(std::string const &, std::string const &)> predicate, boost::function<void(std::string const &, std::string const &)> inserter) const {
   pimpl_->get_headers(predicate, inserter);
 }
 
@@ -249,15 +249,15 @@ void request::get_body(std::string & body) const {
   this->flatten(body);
 }
 
-void request::get_body(function<void(iterator_range<char const *>)> chunk_reader, size_t size) const {
-  scoped_array<char> local_buffer(new (std::nothrow) char[size]);
+void request::get_body(boost::function<void(boost::iterator_range<char const *>)> chunk_reader, size_t size) const {
+  boost::scoped_array<char> local_buffer(new (std::nothrow) char[size]);
   size_t bytes_read = this->read(local_buffer.get(),
                                  pimpl_->read_offset(),
                                  size);
   pimpl_->advance_read_offset(bytes_read);
   char const * begin = local_buffer.get();
   char const * end = local_buffer.get() + bytes_read;
-  chunk_reader(make_iterator_range(begin, end));
+  chunk_reader(boost::make_iterator_range(begin, end));
 }
 
 // From request_base...
@@ -271,7 +271,7 @@ void request::set_status(std::string const & status) {
 void request::set_status_message(std::string const & status_message) {
 }
 
-void request::set_body_writer(function<void(char*, size_t)> writer) {
+void request::set_body_writer(boost::function<void(char*, size_t)> writer) {
 }
 
 void request::set_uri(std::string const &uri) {
@@ -316,7 +316,7 @@ void request::get_status(std::string & status) const {
 void request::get_status_message(std::string & status_message) const {
 }
 
-void request::get_body(function<void(char*, size_t)> chunk_reader) const {
+void request::get_body(boost::function<void(char*, size_t)> chunk_reader) const {
 }
 
 void request::get_body(std::string const & body) const {
@@ -326,6 +326,4 @@ void request::get_body(std::string const & body) const {
 
 }  // namespace network
 
-}  // namespace boost
-
-#endif /* BOOST_NETWORK_PROTOCOL_HTTP_REQUEST_IPP_20110910 */
+#endif /* NETWORK_PROTOCOL_HTTP_REQUEST_IPP_20110910 */

@@ -1,16 +1,16 @@
-#ifndef BOOST_NETWORK_MESSAGE_BASE_HPP_20110910
-#define BOOST_NETWORK_MESSAGE_BASE_HPP_20110910
-
 // Copyright 2011 Dean Michael Berris <dberris@google.com>.
 // Copyright 2011 Google, Inc.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
+#ifndef NETWORK_MESSAGE_BASE_HPP_20110910
+#define NETWORK_MESSAGE_BASE_HPP_20110910
+
 #include <boost/function.hpp>
 #include <boost/range/iterator_range.hpp>
 
-namespace boost { namespace network {
+namespace network {
 
 struct message_base {
   // Mutators
@@ -26,18 +26,16 @@ struct message_base {
   // Retrievers
   virtual void get_destination(std::string & destination) const = 0;
   virtual void get_source(std::string & source) const = 0;
-  virtual void get_headers(function<void(std::string const &, std::string const &)> inserter) const = 0;
-  virtual void get_headers(std::string const & name, function<void(std::string const &, std::string const &)> inserter) const = 0;
-  virtual void get_headers(function<bool(std::string const &, std::string const &)> predicate, function<void(std::string const &, std::string const &)> inserter) const = 0;
+  virtual void get_headers(boost::function<void(std::string const &, std::string const &)> inserter) const = 0;
+  virtual void get_headers(std::string const & name, boost::function<void(std::string const &, std::string const &)> inserter) const = 0;
+  virtual void get_headers(boost::function<bool(std::string const &, std::string const &)> predicate, boost::function<void(std::string const &, std::string const &)> inserter) const = 0;
   virtual void get_body(std::string & body) const = 0;
-  virtual void get_body(function<void(iterator_range<char const *>)> chunk_reader, size_t size) const = 0;
+  virtual void get_body(boost::function<void(boost::iterator_range<char const *>)> chunk_reader, size_t size) const = 0;
 
   // Destructor
   virtual ~message_base() = 0;  // pure virtual
 };
 
-} /* network */
+}  // namespace network
 
-} /* boost */
-
-#endif /* BOOST_NETWORK_MESSAGE_BASE_HPP_20110910 */
+#endif /* NETWORK_MESSAGE_BASE_HPP_20110910 */
