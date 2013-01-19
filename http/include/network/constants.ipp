@@ -8,7 +8,7 @@
 // http://www.boost.org/LICENSE_1_0.txt)
 
 #include <network/constants.hpp>
-#include <network/version.hpp>
+#include <network/config.hpp>
 
 namespace network {
 
