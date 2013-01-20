@@ -17,6 +17,20 @@ option( CPP-NETLIB_BUILD_EXAMPLES "Build the examples using cpp-netlib." ON )
 option( CPP-NETLIB_ALWAYS_LOGGING "Allow cpp-netlib to log debug messages even in non-debug mode." OFF )
 option( CPP-NETLIB_DISABLE_LOGGING "Disable logging definitely, no logging code will be generated or compiled." OFF )
 
+if(CPP-NETLIB_ALLWAYS_LOGGING)
+  set(CPP-NETLIB_DO_LOGGING 1)
+else(CPP-NETLIB_ALLWAYS_LOGGING)
+  if(CMAKE_BUILD_TYPE MATCHES Debug)
+    set(CPP-NETLIB_DO_LOGGING 1)
+  else(CMAKE_BUILD_TYPE MATCHES Debug)
+    set(CPP-NETLIB_DO_LOGGING 0)
+  endif(CMAKE_BUILD_TYPE MATCHES Debug)
+endif(CPP-NETLIB_ALLWAYS_LOGGING)
+
+if(CPP-NETLIB_DISABLE_LOGGING)
+  set(CPP-NETLIB_DO_LOGGING 0)
+endif(CPP-NETLIB_DISABLE_LOGGING)
+
 ################################################################################
 #
 # Version setting
