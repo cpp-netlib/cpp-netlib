@@ -109,9 +109,6 @@ set_source_files_properties(${CPP-NETLIB_CONSTANTS_SRCS}
 
 if(CPP-NETLIB_BUILD_TESTS)
   enable_testing()
-  if (OPENSSL_FOUND)
-    add_definitions(-DBOOST_NETWORK_ENABLE_HTTPS)
-  endif()
 
   if (Boost_FOUND)
     # These are the internal (simple) tests.

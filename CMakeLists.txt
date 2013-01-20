@@ -12,8 +12,6 @@ project(CPP-NETLIB)
 # Configuration options
 #
 
-# Use BUILD_SHARED_LIBS cmake variable insted.
-#option( CPP-NETLIB_BUILD_SHARED_LIBS "Build cpp-netlib as shared libraries." OFF )
 option( CPP-NETLIB_BUILD_TESTS "Build the unit tests." ON )
 option( CPP-NETLIB_BUILD_EXAMPLES "Build the examples using cpp-netlib." ON )
 option( CPP-NETLIB_ALWAYS_LOGGING "Allow cpp-netlib to log debug messages even in non-debug mode." OFF )
