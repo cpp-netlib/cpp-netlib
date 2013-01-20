@@ -71,7 +71,6 @@ if (${CMAKE_CXX_COMPILER_ID} MATCHES GNU)
 elseif (${CMAKE_CXX_COMPILER_ID} MATCHES Clang)
   CHECK_CXX_COMPILER_FLAG(-std=c++11 HAVE_STD11)
   set(CPP-NETLIB_CXXFLAGS "-Wall -std=c++11 -stdlib=libc++")
-  set(CPP-NETLIB_CXXFLAGS "-Wall -std=c++11 -stdlib=libc++")
 endif()
 
 message("C++ Compiler ID: ${CMAKE_CXX_COMPILER_ID}")
@@ -98,7 +97,12 @@ message(STATUS "  CPP-NETLIB_ALWAYS_LOGGING:    ${CPP-NETLIB_ALWAYS_LOGGING}\t(A
 message(STATUS "  CPP-NETLIB_DISABLE_LOGGING:   ${CPP-NETLIB_DISABLE_LOGGING}\t(Disable logging definitely, no logging code will be generated or compiled: ON, OFF)")
 message(STATUS "CMake build options selected:")
 
-############################################################################
+################################################################################
+#
+# The code following this point is for the new directory structure
+#
+
+################################################################################
 #
 # GMock testing utility
 #
@@ -172,8 +176,11 @@ endif()
 # Installing library
 #
 
+# TODO: Installation scripts
 
 ################################################################################
 #
 # Exporting package to cmake packaging system
 #
+
+# TODO: Exporting package to cmake
