@@ -74,6 +74,11 @@ endif()
 
 if (OPENSSL_FOUND)
   add_definitions(-DNETWORK_ENABLE_HTTPS)
+  include_directories(${OPENSSL_INCLUDE_DIR})
+endif()
+
+if(MSVC)
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /bigobj")
 endif()
 
 include(CheckCXX11.cmake)
