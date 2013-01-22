@@ -9,8 +9,14 @@ include_directories(include)
 # Library building
 set(CPP-NETLIB_CONCURRENCY_SRCS src/thread_pool.cpp)
 add_library(cppnetlib-concurrency ${CPP-NETLIB_CONCURRENCY_SRCS})
+target_link_libraries(cppnetlib-concurrency ${Boost_SYSTEM_LIBRARY} ${CMAKE_THREAD_LIBS_INIT})
 set_source_files_properties(${CPP-NETLIB_CONCURRENCY_SRCS}
     PROPERTIES COMPILE_FLAGS ${CPP-NETLIB_CXXFLAGS})
+    
+set_target_properties(cppnetlib-concurrency PROPERTIES
+    SOVERSION ${CPP-NETLIB_SOVERSION}
+    VERSION ${CPP-NETLIB_VERSION}
+)
 
 # Test building
 if(CPP-NETLIB_BUILD_TESTS)
@@ -26,3 +32,5 @@ if(CPP-NETLIB_BUILD_TESTS)
     PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/tests)
   add_test(cpp-netlib-thread_pool_test ${CPP-NETLIB_BINARY_DIR}/tests/cpp-netlib-thread_pool_test)
 endif(CPP-NETLIB_BUILD_TESTS)
+
+include(install.cmake)

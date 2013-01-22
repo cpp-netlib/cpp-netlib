@@ -46,3 +46,5 @@ if( NOT CPP-NETLIB_DISABLE_LOGGING )
   endif(CPP-NETLIB_BUILD_TESTS)
 
 endif()
+
+include(install.cmake)

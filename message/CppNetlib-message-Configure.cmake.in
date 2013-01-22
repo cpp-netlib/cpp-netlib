@@ -1,0 +1,14 @@
+# Copyright (c) Wojciech Kordalski 2013.
+# Distributed under the Boost Software License, Version 1.0.
+# (See accompanying file LICENSE_1_0.txt or copy at
+# http://www.boost.org/LICENSE_1_0.txt)
+
+if(CPPNETLIB_IN_BUILD_TREE)
+  set(CPPNETLIB_MESSAGE_INCLUDE_DIR "@PROJECT_SOURCE_DIR@/message/include/")
+  list(APPEND CPPNETLIB_INCLUDE_DIRS ${CPPNETLIB_MESSAGE_INCLUDE_DIR})
+endif()
+set(CPPNETLIB_MESSAGE_LIBRARIES cppnetlib-message cppnetlib-message-directives cppnetlib-message-wrappers)
+set(CPPNETLIB_MESSAGE_LIBRARY cppnetlib-message)
+set(CPPNETLIB_MESSAGE_DIRECTIVES_LIBRARY cppnetlib-message-directives)
+set(CPPNETLIB_MESSAGE_WRAPPERS_LIBRARY cppnetlib-message-wrappers)
+list(APPEND CPPNETLIB_LIBRARIES ${CPPNETLIB_MESSAGE_LIBRARIES})

@@ -56,3 +56,5 @@ if(CPP-NETLIB_BUILD_TESTS)
   endif (Boost_FOUND)
 
 endif(CPP-NETLIB_BUILD_TESTS)
+
+include(install.cmake)

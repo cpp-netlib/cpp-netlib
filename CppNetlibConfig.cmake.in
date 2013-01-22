@@ -1,0 +1,25 @@
+# Copyright (c) Wojciech Kordalski 2013.
+# Distributed under the Boost Software License, Version 1.0.
+# (See accompanying file LICENSE_1_0.txt or copy at
+# http://www.boost.org/LICENSE_1_0.txt)
+
+get_filename_component(CPPNETLIB_CMAKE_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
+if(NOT EXISTS "${CPPNETLIB_CMAKE_DIR}/CMakeCache.txt")
+  set(CPPNETLIB_INCLUDE_DIRS "${CPPNETLIB_CMAKE_DIR}/@CONF_REL_INCLUDE_DIR@")
+  set(CPPNETLIB_IN_BUILD_TREE FALSE)
+else()
+  set(CPPNETLIB_IN_BUILD_TREE TRUE)
+  set(CPPNETLIB_INCLUDE_DIRS "@PROJECT_BINARY_DIR@")
+endif()
+
+set(CPPNETLIB_LIBRARIES)
+
+include("${CPPNETLIB_CMAKE_DIR}/CppNetlibLibraryDepends.cmake")
+
+file(GLOB CPPNETLIB_PARTS_FOUND "${CPPNETLIB_CMAKE_DIR}/CppNetlib-*-Configure.cmake")
+foreach(cfile ${CPPNETLIB_PARTS_FOUND})
+  include(${CPPNETLIB_CMAKE_DIR}/cfile)
+endforeach()
+
+set(CPPNETLIB_FOUND)
+set(CPPNETLIB_DEFINITIONS "-std=c++11")
