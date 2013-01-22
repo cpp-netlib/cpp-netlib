@@ -17,6 +17,7 @@ option( CPP-NETLIB_BUILD_EXAMPLES "Build the examples using cpp-netlib." ON )
 option( CPP-NETLIB_ALWAYS_LOGGING "Allow cpp-netlib to log debug messages even in non-debug mode." OFF )
 option( CPP-NETLIB_DISABLE_LOGGING "Disable logging definitely, no logging code will be generated or compiled." OFF )
 
+# Logging checking
 if(CPP-NETLIB_ALLWAYS_LOGGING)
   set(CPP-NETLIB_DO_LOGGING 1)
 else(CPP-NETLIB_ALLWAYS_LOGGING)
@@ -31,6 +32,24 @@ if(CPP-NETLIB_DISABLE_LOGGING)
   set(CPP-NETLIB_DO_LOGGING 0)
 endif(CPP-NETLIB_DISABLE_LOGGING)
 
+### INSTALATION DIRECTORIES
+set(INSTALL_LIB_DIR lib CACHE PATH "Installation directory for library")
+set(INSTALL_INC_DIR include CACHE PATH "Installation directory for header files")
+set(INSTALL_DOC_DIR share/doc CACHE PATH "Installation directory for documentation files")
+if(WIN32 AND NOT CYGWIN)
+  set(DEF_INSTALL_CMAKE_DIR CMake)
+else()
+  set(DEF_INSTALL_CMAKE_DIR lib/CMake/cppnetlib)
+endif()
+set(INSTALL_CMAKE_DIR ${DEF_INSTALL_CMAKE_DIR} CACHE PATH "Installation directory for CMake files")
+
+foreach(p LIB BIN INC CMAKE)
+  set(var INSTALL_${p}_DIR)
+  if(NOT IS_ABSOLUTE "${${var}}")
+    set(${var} "${CMAKE_INSTALL_PREFIX}/${${var}}")
+  endif()
+endforeach()
+
 ################################################################################
 #
 # Version setting
@@ -39,6 +58,9 @@ set(CPP-NETLIB_MAJOR_VERSION 1)
 set(CPP-NETLIB_MINOR_VERSION 0)
 set(CPP-NETLIB_PATCH_VERSION 0)
 set(CPP-NETLIB_STATE_VERSION "alpha")
+set(CPP-NETLIB_SOVERSION
+  ${CPP-NETLIB_MAJOR_VERSION}
+)
 set(CPP-NETLIB_VERSION
   ${CPP-NETLIB_MAJOR_VERSION}.${CPP-NETLIB_MINOR_VERSION}.${CPP-NETLIB_PATCH_VERSION}
 )
@@ -190,9 +212,38 @@ endif()
 
 # TODO: Installation scripts
 
+install(DIRECTORY ${PROJECT_BINARY_DIR}/network DESTINATION "${INSTALL_INC_DIR}/boost" COMPONENT dev)
+# TODO: INSTALL DOC
+
 ################################################################################
 #
 # Exporting package to cmake packaging system
 #
 
 # TODO: Exporting package to cmake
+set(CPPNETLIB_EXPORT_TARGETS
+    cppnetlib-concurrency
+    cppnetlib-logging
+    cppnetlib-message cppnetlib-message-directives cppnetlib-message-wrappers
+    cppnetlib-http-message cppnetlib-http-message-wrappers cppnetlib-http-client-connections cppnetlib-http-client cppnetlib-constants
+    cppnetlib-uri
+    )
+export(TARGETS ${CPPNETLIB_EXPORT_TARGETS} FILE "${PROJECT_BINARY_DIR}/CppNetlibLibraryDepends.cmake")
+
+export(PACKAGE CppNetlib)
+
+### CONFIGURE
+file(RELATIVE_PATH CONF_REL_INCLUDE_DIR "${INSTALL_CMAKE_DIR}"
+   "${INSTALL_INC_DIR}")
+configure_file(CppNetlibConfig.cmake.in
+  "${PROJECT_BINARY_DIR}/CppNetlibConfig.cmake" @ONLY)
+configure_file(CppNetlibConfigVersion.cmake.in
+  "${PROJECT_BINARY_DIR}/CppNetlibConfigVersion.cmake" @ONLY)
+
+### INSTALL
+install(FILES
+  "${PROJECT_BINARY_DIR}/CppNetlibConfig.cmake"
+  "${PROJECT_BINARY_DIR}/CppNetlibConfigVersion.cmake"
+  DESTINATION "${INSTALL_CMAKE_DIR}" COMPONENT dev)
+
+install(EXPORT cppnetlib-depends DESTINATION "${INSTALL_CMAKE_DIR}" COMPONENT dev)
