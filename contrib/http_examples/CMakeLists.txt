@@ -4,18 +4,14 @@
 #          http://www.boost.org/LICENSE_1_0.txt)
 
 include_directories(
-  ${CPP-NETLIB_SOURCE_DIR}/uri/src
-  ${CPP-NETLIB_SOURCE_DIR}/message/src
-  ${CPP-NETLIB_SOURCE_DIR}/logging/src
-  ${CPP-NETLIB_SOURCE_DIR}/http/src
+  ${CPP-NETLIB_SOURCE_DIR}/uri/include
+  ${CPP-NETLIB_SOURCE_DIR}/message/include
+  ${CPP-NETLIB_SOURCE_DIR}/logging/include
+  ${CPP-NETLIB_SOURCE_DIR}/http/include
   ${CPP-NETLIB_SOURCE_DIR})
 if (OPENSSL_FOUND)
   include_directories(${OPENSSL_INCLUDE_DIR})
 endif (OPENSSL_FOUND)
-
-if( NOT CPP-NETLIB_DISABLE_LOGGING )
-  set( CPP-NETLIB_LOGGING_LIB cppnetlib-logging )
-endif()
 
 add_executable(simple_wget simple_wget.cpp)
 add_executable(atom_reader atom/atom.cpp atom/main.cpp)

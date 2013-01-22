@@ -1,0 +1,18 @@
+# Copyright (c) Wojciech Kordalski 2013.
+# Distributed under the Boost Software License, Version 1.0.
+# (See accompanying file LICENSE_1_0.txt or copy at
+# http://www.boost.org/LICENSE_1_0.txt)
+
+if(CPPNETLIB_IN_BUILD_TREE)
+  set(CPPNETLIB_HTTP_INCLUDE_DIR "@PROJECT_SOURCE_DIR@/http/include/")
+  list(APPEND CPPNETLIB_INCLUDE_DIRS ${CPPNETLIB_HTTP_INCLUDE_DIR})
+endif()
+set(CPPNETLIB_HTTP_LIBRARIES cppnetlib-http-message cppnetlib-http-message-wrappers cppnetlib-http-client-connections cppnetlib-http-client cppnetlib-constants)
+set(CPPNETLIB_HTTP_MESSAGE_LIBRARY cppnetlib-http-message)
+set(CPPNETLIB_HTTP_MESSAGE_WRAPPERS_LIBRARY cppnetlib-http-message-wrappers)
+set(CPPNETLIB_HTTP_CLIENT_CONNECTIONS_LIBRARY cppnetlib-http-client-connections)
+set(CPPNETLIB_HTTP_CLIENT_LIBRARY cppnetlib-http-client)
+set(CPPNETLIB_HTTP_CONSTANTS_LIBRARY cppnetlib-http-constants)
+list(APPEND CPPNETLIB_LIBRARIES ${CPPNETLIB_HTTP_LIBRARIES})
+
+include(CppNetlib-message-Configure.cmake)
