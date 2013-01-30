@@ -10,6 +10,7 @@
 #include <iostream>
 #include <memory>
 #include <network/logging/logging.hpp>
+//#include <network/utils/char_util.hpp> //Uncomment to use CharUtil
 
 namespace network { namespace logging { 
 
@@ -22,7 +23,10 @@ namespace handler
   {
     void std_log_handler( const log_record& log )
     {
-      std::cerr << "[network " << log.filename() << ":" << log.line() << "] " 
+      //network::util::CharUtil<char> charutil; //Uncomment to use CharUtil
+      std::cerr << "[network ";
+      //std::cerr << charutil.now() << charutil.sp_col_sp(); //Uncomment to use CharUtil
+      std::cerr << log.filename() << ":" << log.line() << "] " 
                 << log.message() << std::endl;
     }
   }
