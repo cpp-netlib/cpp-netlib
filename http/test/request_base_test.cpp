@@ -42,8 +42,9 @@ TEST(request_test, request_storage_flow) {
   ASSERT_EQ(bytes_read, sizeof(data));
   std::string flattened;
   simple.flatten(flattened);
-  ASSERT_EQ(flattened, std::string(output, sizeof(data)));
-  ASSERT_EQ(std::string(data, sizeof(data)), std::string(output, sizeof(data)));
+  std::string outputStr(output);
+  ASSERT_EQ(flattened, outputStr);
+  ASSERT_EQ(std::string(data), std::string(output));
   simple.clear();
 }
 

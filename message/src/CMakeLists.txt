@@ -50,3 +50,15 @@ elseif (${CMAKE_CXX_COMPILER_ID} MATCHES Clang)
         PROPERTIES COMPILE_FLAGS ${CPP-NETLIB_CXXFLAGS})
 endif()
 endforeach(src_file)
+
+install(
+    TARGETS
+        cppnetlib-message
+        cppnetlib-message-directives
+        cppnetlib-message-wrappers
+    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib
+)
+
+install(DIRECTORY network
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/include
+)
