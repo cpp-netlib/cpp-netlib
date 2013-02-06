@@ -19,6 +19,7 @@ find_package( ICU )
 
 if(CPP-NETLIB_BUILD_SHARED_LIBS)
   set(Boost_USE_STATIC_LIBS OFF)
+  set(BUILD_SHARED_LIBS  ON)
 else()
   set(Boost_USE_STATIC_LIBS ON)
 endif()
@@ -27,7 +28,6 @@ set(Boost_COMPONENTS system regex date_time filesystem program_options )
 find_package( Boost 1.51 REQUIRED ${Boost_COMPONENTS} )
 find_package( OpenSSL )
 find_package( Threads )
-set(CMAKE_VERBOSE_MAKEFILE true)
 
 if(CMAKE_BUILD_TYPE MATCHES Debug)
   add_definitions(-DNETWORK_DEBUG)
@@ -35,7 +35,7 @@ endif()
 
 
 
-if (OPENSSL_FOUND)
+if(OPENSSL_FOUND)
   add_definitions(-DNETWORK_ENABLE_HTTPS)
 endif()
 
