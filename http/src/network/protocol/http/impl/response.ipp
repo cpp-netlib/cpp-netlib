@@ -195,7 +195,7 @@ template <class String, template <class, class> class Vector = std::vector >
         "</html>";
     static const char partial_content[] = "<html>"
             "<head><title>Partial Content</title></head>"
-            "<body><h1>HTTP/1.1 206 Partial content</h1></body>"
+            "<body><h1>HTTP/1.1 206 Partial Content</h1></body>"
             "</html>";
     static const char request_timeout[] = "<html>"
             "<head><title>Request Timeout</title></head>"
@@ -289,7 +289,7 @@ template <class String, template <class, class> class Vector = std::vector >
         "HTTP/1.0 503 Service Unavailable\r\n";
     static const String space_unavailable =
             "HTTP/1.0 507 Insufficient Space to Store Resource\r\n";
-    static const String partial_content = "HTTP/1.1 206 Partial content\r\n";
+    static const String partial_content = "HTTP/1.1 206 Partial Content\r\n";
     static const String request_timeout = "HTTP/1.1 408 Request Timeout\r\n";
     static const String precondition_failed = " HTTP/1.1 412 Precondition Failed\r\n";
     static const String unsatisfiable_range = "HTTP/1.1 416 Requested Range Not Satisfiable\r\n";
