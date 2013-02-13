@@ -31,6 +31,7 @@ template <class String, template <class, class> class Vector = std::vector >
     created = 201,
     accepted = 202,
     no_content = 204,
+    partial_content = 206,
     multiple_choices = 300,
     moved_permanently = 301,
     moved_temporarily = 302,
@@ -41,10 +42,14 @@ template <class String, template <class, class> class Vector = std::vector >
     not_found = 404,
     not_supported = 405,
     not_acceptable = 406,
+    request_timeout = 408,
+    precondition_failed = 412,
+    unsatisfiable_range = 416,
     internal_server_error = 500,
     not_implemented = 501,
     bad_gateway = 502,
-    service_unavailable = 503
+    service_unavailable = 503,
+    space_unavailable = 507
   } status;
 
   /// The headers to be included in the reply.
@@ -183,6 +188,27 @@ template <class String, template <class, class> class Vector = std::vector >
         "<head><title>Service Unavailable</title></head>"
         "<body><h1>503 Service Unavailable</h1></body>"
         "</html>";
+    static const char space_unavailable[] =
+        "<html>"
+        "<head><title>Space Unavailable</title></head>"
+        "<body><h1>HTTP/1.0 507 Insufficient Space to Store Resource</h1></body>"
+        "</html>";
+    static const char partial_content[] = "<html>"
+            "<head><title>Partial Content</title></head>"
+            "<body><h1>HTTP/1.1 206 Partial Content</h1></body>"
+            "</html>";
+    static const char request_timeout[] = "<html>"
+            "<head><title>Request Timeout</title></head>"
+            "<body><h1>HTTP/1.1 408 Request Timeout</h1></body>"
+            "</html>";
+    static const char precondition_failed[] = "<html>"
+            "<head><title>Precondition Failed</title></head>"
+            "<body><h1>HTTP/1.1 412 Precondition Failed</h1></body>"
+            "</html>";
+    static const char unsatisfiable_range[] = "<html>"
+            "<head><title>Unsatisfiable Range</title></head>"
+            "<body><h1>HTTP/1.1 416 Requested Range Not Satisfiable</h1></body>"
+            "</html>";
 
     switch (status) {
       case basic_response<String>::ok:
@@ -221,6 +247,16 @@ template <class String, template <class, class> class Vector = std::vector >
         return bad_gateway;
       case basic_response<String>::service_unavailable:
         return service_unavailable;
+      case basic_response<String>::space_unavailable:
+              return space_unavailable;
+      case basic_response<String>::partial_content:
+          return partial_content;
+      case basic_response<String>::request_timeout:
+          return request_timeout;
+      case basic_response<String>::unsatisfiable_range:
+          return unsatisfiable_range;
+      case basic_response<String>::precondition_failed:
+          return precondition_failed;
       default:
         return internal_server_error;
     }
@@ -251,6 +287,12 @@ template <class String, template <class, class> class Vector = std::vector >
     static const String bad_gateway = "HTTP/1.0 502 Bad Gateway\r\n";
     static const String service_unavailable =
         "HTTP/1.0 503 Service Unavailable\r\n";
+    static const String space_unavailable =
+            "HTTP/1.0 507 Insufficient Space to Store Resource\r\n";
+    static const String partial_content = "HTTP/1.1 206 Partial Content\r\n";
+    static const String request_timeout = "HTTP/1.1 408 Request Timeout\r\n";
+    static const String precondition_failed = " HTTP/1.1 412 Precondition Failed\r\n";
+    static const String unsatisfiable_range = "HTTP/1.1 416 Requested Range Not Satisfiable\r\n";
 
     switch (status) {
       case basic_response<String>::ok:
@@ -289,6 +331,16 @@ template <class String, template <class, class> class Vector = std::vector >
         return buffer(bad_gateway);
       case basic_response<String>::service_unavailable:
         return buffer(service_unavailable);
+      case basic_response<String>::space_unavailable:
+        return buffer(space_unavailable);
+      case basic_response<String>::partial_content:
+         return buffer(partial_content);
+      case basic_response<String>::request_timeout:
+        return buffer(request_timeout);
+      case basic_response<String>::unsatisfiable_range:
+        return buffer(unsatisfiable_range);
+      case basic_response<String>::precondition_failed:
+        return buffer(precondition_failed);
       default:
         return buffer(internal_server_error);
     }
