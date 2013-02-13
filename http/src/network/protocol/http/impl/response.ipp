@@ -45,7 +45,7 @@ template <class String, template <class, class> class Vector = std::vector >
     not_implemented = 501,
     bad_gateway = 502,
     service_unavailable = 503,
-    space_unavailable = 12
+    space_unavailable = 507
   } status;
 
   /// The headers to be included in the reply.
