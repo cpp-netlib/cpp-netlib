@@ -44,7 +44,8 @@ template <class String, template <class, class> class Vector = std::vector >
     internal_server_error = 500,
     not_implemented = 501,
     bad_gateway = 502,
-    service_unavailable = 503
+    service_unavailable = 503,
+    space_unavailable = 12
   } status;
 
   /// The headers to be included in the reply.
@@ -183,6 +184,11 @@ template <class String, template <class, class> class Vector = std::vector >
         "<head><title>Service Unavailable</title></head>"
         "<body><h1>503 Service Unavailable</h1></body>"
         "</html>";
+    static const char space_unavailable[] =
+        "<html>"
+        "<head><title>Space Unavailable</title></head>"
+        "<body><h1>HTTP/1.0 507 Insufficient Space to Store Resource</h1></body>"
+        "</html>";
 
     switch (status) {
       case basic_response<String>::ok:
@@ -221,6 +227,8 @@ template <class String, template <class, class> class Vector = std::vector >
         return bad_gateway;
       case basic_response<String>::service_unavailable:
         return service_unavailable;
+      case basic_response<String>::space_unavailable:
+              return space_unavailable;
       default:
         return internal_server_error;
     }
@@ -251,6 +259,8 @@ template <class String, template <class, class> class Vector = std::vector >
     static const String bad_gateway = "HTTP/1.0 502 Bad Gateway\r\n";
     static const String service_unavailable =
         "HTTP/1.0 503 Service Unavailable\r\n";
+    static const String space_unavailable =
+            "HTTP/1.0 507 Insufficient Space to Store Resource\r\n";
 
     switch (status) {
       case basic_response<String>::ok:
@@ -289,6 +299,8 @@ template <class String, template <class, class> class Vector = std::vector >
         return buffer(bad_gateway);
       case basic_response<String>::service_unavailable:
         return buffer(service_unavailable);
+      case basic_response<String>::space_unavailable:
+              return buffer(space_unavailable);
       default:
         return buffer(internal_server_error);
     }
