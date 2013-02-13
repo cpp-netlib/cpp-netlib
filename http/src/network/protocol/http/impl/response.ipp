@@ -31,6 +31,7 @@ template <class String, template <class, class> class Vector = std::vector >
     created = 201,
     accepted = 202,
     no_content = 204,
+    partial_content = 206,
     multiple_choices = 300,
     moved_permanently = 301,
     moved_temporarily = 302,
@@ -41,15 +42,14 @@ template <class String, template <class, class> class Vector = std::vector >
     not_found = 404,
     not_supported = 405,
     not_acceptable = 406,
+    request_timeout = 408,
+    precondition_failed = 412,
+    unsatisfiable_range = 416,
     internal_server_error = 500,
     not_implemented = 501,
     bad_gateway = 502,
     service_unavailable = 503,
-    space_unavailable = 507,
-    request_timeout = 408, //added
-    precondition_failed = 412, //added
-    unsatisfiable_range = 416, //added
-    partial_content = 206 //added
+    space_unavailable = 507
   } status;
 
   /// The headers to be included in the reply.
