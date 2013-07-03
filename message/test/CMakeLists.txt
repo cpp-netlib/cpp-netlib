@@ -21,10 +21,6 @@ if (CPP-NETLIB_BUILD_TESTS)
       cppnetlib-message-wrappers)
   endif()
   foreach (test ${TESTS})
-    if (${CMAKE_CXX_COMPILER_ID} MATCHES GNU)
-      set_source_files_properties(${test}.cpp
-  PROPERTIES COMPILE_FLAGS "-Wall")
-    endif()
     add_executable(cpp-netlib-${test} ${test}.cpp)
     add_dependencies(cpp-netlib-${test} ${dependencies})
     target_link_libraries(cpp-netlib-${test}
