@@ -28,13 +28,17 @@ set(BOOST_CLIENT_LIBS
     ${Boost_THREAD_LIBRARY}
     ${Boost_DATE_TIME_LIBRARY}
     ${Boost_REGEX_LIBRARY}
-    ${Boost_SYSTEM_LIBRARY})
+    ${Boost_SYSTEM_LIBRARY}
+    ${Boost_FILESYSTEM_LIBRARY}
+    ${Boost_CHRONO_LIBRARY})
 
 set(BOOST_SERVER_LIBS
     ${Boost_THREAD_LIBRARY}
     ${Boost_SYSTEM_LIBRARY}
     ${Boost_DATE_TIME_LIBRARY}
-    ${Boost_PROGRAM_OPTIONS_LIBRARY})
+    ${Boost_PROGRAM_OPTIONS_LIBRARY}
+    ${Boost_FILESYSTEM_LIBRARY}
+    ${Boost_CHRONO_LIBRARY})
 
 target_link_libraries(http_client
     ${BOOST_CLIENT_LIBS}
@@ -86,12 +90,25 @@ if (OPENSSL_FOUND)
   target_link_libraries(hello_world_client ${OPENSSL_LIBRARIES})
 endif (OPENSSL_FOUND)
 
+if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
+  target_link_libraries(http_client rt)
+  target_link_libraries(simple_wget rt)
+  target_link_libraries(atom_reader rt)
+  target_link_libraries(rss_reader rt)
+  target_link_libraries(twitter_search rt)
+  target_link_libraries(hello_world_server rt)
+  target_link_libraries(hello_world_client rt)
+endif()
+
 if (UNIX)
   target_link_libraries(fileserver
     ${BOOST_SERVER_LIBS}
     ${Boost_FILESYSTEM_LIBRARY}
     ${CMAKE_THREAD_LIBS_INIT}
     cppnetlib-server-parsers)
+  if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
+    target_link_libraries(fileserver rt)
+  endif()
 endif (UNIX)
 
 set_target_properties(http_client PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)

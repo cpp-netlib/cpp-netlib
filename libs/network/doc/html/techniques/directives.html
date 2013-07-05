@@ -1,19 +1,20 @@
-
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
 
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     
-    <title>Directives &mdash; cpp-netlib v0.9.3</title>
-    <link rel="stylesheet" href="../_static/cpp-netlib.css" type="text/css" />
+    <title>Directives &mdash; cpp-netlib v0.10.0</title>
+    
+    <link rel="stylesheet" href="../_static/pyramid.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '0.9.3',
+        VERSION:     '0.10.0',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  true
@@ -22,55 +23,40 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="cpp-netlib v0.9.3" href="../index.html" />
+    <link rel="top" title="cpp-netlib v0.10.0" href="../index.html" />
     <link rel="up" title="Techniques" href="../techniques.html" />
     <link rel="next" title="Static and dynamic polymorphism" href="polymorphism.html" />
     <link rel="prev" title="Tag metafunctions" href="tag_metafunctions.html" />
-<script type="text/javascript">
-
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-19815738-1']);
-  _gaq.push(['_trackPageview']);
-
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
-
-</script>
+<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Neuton&amp;subset=latin" type="text/css" media="screen" charset="utf-8" />
+<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Nobile:regular,italic,bold,bolditalic&amp;subset=latin" type="text/css" media="screen" charset="utf-8" />
+<!--[if lte IE 6]>
+<link rel="stylesheet" href="../_static/ie6.css" type="text/css" media="screen" charset="utf-8" />
+<![endif]-->
 
   </head>
   <body>
 
-    <div class="document">
-  <div id="custom-doc" class="yui-t4">
-    <div id="hd">
-      <h1><a href="../index.html">cpp-netlib v0.9.3</a></h1>
-      <div id="global-nav">
-        <a title="Home page" href="../index.html">Home</a>  |
-        <a title="Table of contents" href="../contents.html">Table of contents</a> |
-	<a title="What's new" href="../whats_new.html">What's new</a> |
-	<a title="Getting started" href="../getting_started.html">Getting started</a> |
-	<a title="Examples" href="../examples.html">Examples</a> |
-	<a title="In depth" href="../in_depth.html">In depth</a> |
-	<a title="Reference" href="../reference.html">Reference</a>
-      </div>
-      <div class="nav">
-    &laquo; <a href="tag_metafunctions.html" title="Tag metafunctions">previous</a>
-     |
-    <a href="../techniques.html" title="Techniques" accesskey="U">up</a>
-   |
-    <a href="polymorphism.html" title="Static and dynamic polymorphism">next</a> &raquo;</div>
-    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="polymorphism.html" title="Static and dynamic polymorphism"
+             accesskey="N">next</a></li>
+        <li class="right" >
+          <a href="tag_metafunctions.html" title="Tag metafunctions"
+             accesskey="P">previous</a> |</li>
+        <li><a href="../contents.html">cpp-netlib v0.10.0</a> &raquo;</li>
+          <li><a href="../techniques.html" accesskey="U">Techniques</a> &raquo;</li> 
+      </ul>
+    </div>  
 
-    <div id="bd">
-      <div id="yui-main">
-        <div class="yui-b">
-          <div class="yui-g" id="techniques-directives">
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
             
-  <div class="section" id="cpp-netlib-directives">
-<h1>Directives<a class="headerlink" href="#cpp-netlib-directives" title="Permalink to this headline">¶</a></h1>
+  <div class="section" id="directives">
+<h1>Directives<a class="headerlink" href="#directives" title="Permalink to this headline">¶</a></h1>
 <p>The <tt class="xref py py-mod docutils literal"><span class="pre">cpp-netlib</span></tt> uses a technique for allowing message-passing
 semantics in a chainable fashion in the form of directives. The basic
 concept for directives is, in a general sense, an encapsulated
@@ -103,7 +89,7 @@ following:</p>
 <p>To simplify directive creation, usually factory or generator functions
 are defined to return concrete objects of the directive&#8217;s type.</p>
 <div class="highlight-c++"><div class="highlight"><pre><span class="kr">inline</span>
-<span class="n">directive_type</span> <span class="n">directive</span><span class="p">(...)</span> <span class="p">{</span>
+<span class="n">directive_type</span> <span class="nf">directive</span><span class="p">(...)</span> <span class="p">{</span>
     <span class="k">return</span> <span class="n">directive_type</span><span class="p">();</span>
 <span class="p">}</span>
 </pre></div>
@@ -117,7 +103,7 @@ to the specialization of the shift-left operator on the target type.</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-<div class="admonition-todo admonition " id="index-0">
+<div class="admonition-todo admonition" id="index-0">
 <p class="first admonition-title">Todo</p>
 <p class="last">An example using a directive.</p>
 </div>
@@ -158,42 +144,18 @@ nesting of the directives can lead to prolonged compilation times.</p>
           </div>
         </div>
       </div>
-      
-        
-        <div class="yui-b" id="sidebar">
-          
       <div class="sphinxsidebar">
         <div class="sphinxsidebarwrapper">
-  <h3>Browse</h3>
-  <ul>
-    
-      <li>Prev: <a href="tag_metafunctions.html">Tag metafunctions</a></li>
-    
-    
-      <li>Next: <a href="polymorphism.html">Static and dynamic polymorphism</a></li>
-    
-  </ul>
-  <h3>You are here:</h3>
-  <ul>
-      <li>
-        <a href="../index.html">cpp-netlib v0.9.3</a>
-        
-          <ul><li><a href="../techniques.html">Techniques</a>
-        
-        <ul><li>Directives</li></ul>
-        </li></ul>
-      </li>
-  </ul>
-
-  <h3>This Page</h3>
-  <ul class="this-page-menu">
-    <li><a href="../_sources/techniques/directives.txt"
-           rel="nofollow">Show Source</a></li>
-  </ul>
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="tag_metafunctions.html"
+                        title="previous chapter">Tag metafunctions</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="polymorphism.html"
+                        title="next chapter">Static and dynamic polymorphism</a></p>
 <div id="searchbox" style="display: none">
   <h3>Quick search</h3>
     <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" size="18" />
+      <input type="text" name="q" />
       <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
@@ -205,25 +167,25 @@ nesting of the directives can lead to prolonged compilation times.</p>
 <script type="text/javascript">$('#searchbox').show(0);</script>
         </div>
       </div>
-        </div>
-      
-    </div>
-
-    <div id="ft">
-      <div class="nav">
-    &laquo; <a href="tag_metafunctions.html" title="Tag metafunctions">previous</a>
-     |
-    <a href="../techniques.html" title="Techniques" accesskey="U">up</a>
-   |
-    <a href="polymorphism.html" title="Static and dynamic polymorphism">next</a> &raquo;</div>
-    </div>
-  </div>
-
       <div class="clearer"></div>
     </div>
-  <div class="footer">
-      documentation automatically generated by <a href="http://sphinx.pocoo.org">Sphinx</a> | style mostly stolen from <a href="http://lettuce.it">lettuce.it</a>
-  </div>
-
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="polymorphism.html" title="Static and dynamic polymorphism"
+             >next</a></li>
+        <li class="right" >
+          <a href="tag_metafunctions.html" title="Tag metafunctions"
+             >previous</a> |</li>
+        <li><a href="../contents.html">cpp-netlib v0.10.0</a> &raquo;</li>
+          <li><a href="../techniques.html" >Techniques</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+        &copy; Copyright 2008-2013, Glyn Matthews, Dean Michael Berris; 2013 Google, Inc..
+      Last updated on Jul 04, 2013.
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2b1.
+    </div>
   </body>
 </html>

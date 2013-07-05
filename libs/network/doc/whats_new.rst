@@ -4,8 +4,62 @@
  What's New
 ************
 
+:mod:`cpp-netlib` 0.10
+----------------------
+
+v0.10.1
+~~~~~~~
+* Documentation updates (`#182`_, `#265`_, `#194`_, `#233`_, `#255`_)
+* Fix issue with async server inadvertently stopping from listening when
+  accepting a connection fails. (`#172`_)
+* Allow overriding and ultimately removing defaulted headers from HTTP
+  requests. (`#263`_)
+* Add `-Wall` to the base rule for GCC builds. (`#264`_)
+* Make the server implementation throw on startup errors. (`#166`_)
+
+.. _`#182`: https://github.com/cpp-netlib/cpp-netlib/issues/182
+.. _`#265`: https://github.com/cpp-netlib/cpp-netlib/issues/265
+.. _`#194`: https://github.com/cpp-netlib/cpp-netlib/issues/194
+.. _`#172`: https://github.com/cpp-netlib/cpp-netlib/issues/172
+.. _`#263`: https://github.com/cpp-netlib/cpp-netlib/issues/263
+.. _`#233`: https://github.com/cpp-netlib/cpp-netlib/issues/233
+.. _`#264`: https://github.com/cpp-netlib/cpp-netlib/issues/264
+.. _`#255`: https://github.com/cpp-netlib/cpp-netlib/issues/255
+.. _`#166`: https://github.com/cpp-netlib/cpp-netlib/issues/166
+
+v0.10.0
+~~~~~~~
+* Added support for more HTTP status codes (206, 408, 412, 416, 507).
+* Refactored the parser for chunked encoding.
+* Fixed parsing chunked encoding if the response body has ``<chunk>CLRF<hex>CLRF<data>``.
+* Added librt dependency on Linux.
+* Check the callback in the asynchronous client before calling it.
+* Fixed issues `#110`_, `#168`_, `#213`_.
+
+.. _`#110`: https://github.com/cpp-netlib/cpp-netlib/issues/110
+.. _`#168`: https://github.com/cpp-netlib/cpp-netlib/issues/168
+.. _`#213`: https://github.com/cpp-netlib/cpp-netlib/issues/213
+
 :mod:`cpp-netlib` 0.9
 ---------------------
+
+v0.9.5
+~~~~~~
+* Removed dependency on Boost.Parameter from HTTP client and server.
+* Fixed for Clang error on Twitter example.
+* Added source port to the request (HTTP server).
+* Updated CMake config for MSVC 2010/2012.
+* Now support chunked content encoding in client response parsing.
+* Fixed bug with client not invoking callback when a request fails.
+
+v0.9.4
+~~~~~~
+* Lots of URI fixes.
+* Fixed async_server's request handler so it doesn't make copies of the supplied handler.
+* Fix for issue `#73`_ regarding SSL connections ending in short read errors.
+* Final C++03-only release.
+
+.. _`#73`: https://github.com/cpp-netlib/cpp-netlib/issues/73
 
 v0.9.3
 ~~~~~~

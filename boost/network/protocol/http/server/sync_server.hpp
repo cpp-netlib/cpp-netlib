@@ -15,9 +15,9 @@
 #include <boost/network/protocol/http/response.hpp>
 #include <boost/network/protocol/http/request.hpp>
 #include <boost/network/protocol/http/server/sync_connection.hpp>
-#include <boost/network/protocol/http/server/parameters.hpp>
 #include <boost/network/protocol/http/server/storage_base.hpp>
 #include <boost/network/protocol/http/server/socket_options_base.hpp>
+#include <boost/network/protocol/http/server/options.hpp>
 #include <boost/network/traits/string.hpp>
 #include <boost/thread/mutex.hpp>
 
@@ -30,21 +30,12 @@ namespace boost { namespace network { namespace http {
         typedef basic_response<Tag> response;
         typedef typename boost::network::http::response_header<Tag>::type response_header;
 
-        template <class ArgPack>
-        sync_server_base(ArgPack const & args)
-        : server_storage_base(args,
-            typename mpl::if_<
-                is_same<
-                    typename parameter::value_type<ArgPack, tag::io_service, void>::type,
-                    void
-                    >,
-                server_storage_base::no_io_service,
-                server_storage_base::has_io_service
-                >::type())
-        , socket_options_base(args)
-        , handler_(args[_handler])
-        , address_(args[_address])
-        , port_(args[_port])
+        sync_server_base(server_options<Tag, Handler> const & options)
+        : server_storage_base(options)
+        , socket_options_base(options)
+        , handler_(options.handler())
+        , address_(options.address())
+        , port_(options.port())
         , acceptor_(server_storage_base::service_)
         , new_connection()
         , listening_mutex_()
@@ -77,15 +68,18 @@ namespace boost { namespace network { namespace http {
         boost::mutex listening_mutex_;
         bool listening_;
 
-        void handle_accept(boost::system::error_code const & ec) {
-            if (!ec) {
-                socket_options_base::socket_options(new_connection->socket());
-                new_connection->start();
-                new_connection.reset(new sync_connection<Tag,Handler>(service_, handler_));
-                acceptor_.async_accept(new_connection->socket(),
-                    boost::bind(&sync_server_base<Tag,Handler>::handle_accept,
-                                this, boost::asio::placeholders::error));
-            }
+        void handle_accept(boost::system::error_code const& ec) {
+          if (ec) {
+          }
+          socket_options_base::socket_options(new_connection->socket());
+          new_connection->start();
+          new_connection.reset(
+              new sync_connection<Tag, Handler>(service_, handler_));
+          acceptor_.async_accept(
+              new_connection->socket(),
+              boost::bind(&sync_server_base<Tag, Handler>::handle_accept,
+                          this,
+                          boost::asio::placeholders::error));
         }
 
         void start_listening() {
@@ -96,24 +90,24 @@ namespace boost { namespace network { namespace http {
             tcp::resolver::iterator endpoint_iterator = resolver.resolve(query, error);
             if (error) {
                 BOOST_NETWORK_MESSAGE("Error resolving address: " << address_ << ':' << port_);
-                return;
+                boost::throw_exception(std::runtime_error("Error resolving address."));
             }
             tcp::endpoint endpoint = *endpoint_iterator;
             acceptor_.open(endpoint.protocol(), error);
             if (error) {
                 BOOST_NETWORK_MESSAGE("Error opening socket: " << address_ << ':' << port_ << " -- reason: '" << error << '\'');
-                return;
+                boost::throw_exception(std::runtime_error("Error opening socket."));
             }
             socket_options_base::acceptor_options(acceptor_);
             acceptor_.bind(endpoint, error);
             if (error) {
                 BOOST_NETWORK_MESSAGE("Error binding to socket: " << address_ << ':' << port_ << " -- reason: '" << error << '\'');
-                return;
+                boost::throw_exception(std::runtime_error("Error binding to socket."));
             }
             acceptor_.listen(tcp::socket::max_connections, error);
             if (error) {
                 BOOST_NETWORK_MESSAGE("Error listening on socket: " << address_ << ':' << port_ << " -- reason: '" << error << '\'');
-                return;
+                boost::throw_exception(std::runtime_error("Error listening on socket."));
             }
             new_connection.reset(new sync_connection<Tag,Handler>(service_, handler_));
             acceptor_.async_accept(new_connection->socket(),

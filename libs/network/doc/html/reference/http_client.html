@@ -1,19 +1,20 @@
-
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
 
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     
-    <title>HTTP Client API &mdash; cpp-netlib v0.9.3</title>
-    <link rel="stylesheet" href="../_static/cpp-netlib.css" type="text/css" />
+    <title>HTTP Client API &mdash; cpp-netlib v0.10.0</title>
+    
+    <link rel="stylesheet" href="../_static/pyramid.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '0.9.3',
+        VERSION:     '0.10.0',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  true
@@ -22,57 +23,42 @@
     <script type="text/javascript" src="../_static/jquery.js"></script>
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="cpp-netlib v0.9.3" href="../index.html" />
+    <link rel="top" title="cpp-netlib v0.10.0" href="../index.html" />
     <link rel="up" title="Reference Manual" href="../reference.html" />
     <link rel="next" title="HTTP Request" href="http_request.html" />
     <link rel="prev" title="Reference Manual" href="../reference.html" />
-<script type="text/javascript">
-
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-19815738-1']);
-  _gaq.push(['_trackPageview']);
-
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
-
-</script>
+<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Neuton&amp;subset=latin" type="text/css" media="screen" charset="utf-8" />
+<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Nobile:regular,italic,bold,bolditalic&amp;subset=latin" type="text/css" media="screen" charset="utf-8" />
+<!--[if lte IE 6]>
+<link rel="stylesheet" href="../_static/ie6.css" type="text/css" media="screen" charset="utf-8" />
+<![endif]-->
 
   </head>
   <body>
 
-    <div class="document">
-  <div id="custom-doc" class="yui-t4">
-    <div id="hd">
-      <h1><a href="../index.html">cpp-netlib v0.9.3</a></h1>
-      <div id="global-nav">
-        <a title="Home page" href="../index.html">Home</a>  |
-        <a title="Table of contents" href="../contents.html">Table of contents</a> |
-	<a title="What's new" href="../whats_new.html">What's new</a> |
-	<a title="Getting started" href="../getting_started.html">Getting started</a> |
-	<a title="Examples" href="../examples.html">Examples</a> |
-	<a title="In depth" href="../in_depth.html">In depth</a> |
-	<a title="Reference" href="../reference.html">Reference</a>
-      </div>
-      <div class="nav">
-    &laquo; <a href="../reference.html" title="Reference Manual">previous</a>
-     |
-    <a href="../reference.html" title="Reference Manual" accesskey="U">up</a>
-   |
-    <a href="http_request.html" title="HTTP Request">next</a> &raquo;</div>
-    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="http_request.html" title="HTTP Request"
+             accesskey="N">next</a></li>
+        <li class="right" >
+          <a href="../reference.html" title="Reference Manual"
+             accesskey="P">previous</a> |</li>
+        <li><a href="../contents.html">cpp-netlib v0.10.0</a> &raquo;</li>
+          <li><a href="../reference.html" accesskey="U">Reference Manual</a> &raquo;</li> 
+      </ul>
+    </div>  
 
-    <div id="bd">
-      <div id="yui-main">
-        <div class="yui-b">
-          <div class="yui-g" id="reference-http_client">
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
             
-  <div class="section" id="cpp-netlib-http-client-api">
-<h1>HTTP Client API<a class="headerlink" href="#cpp-netlib-http-client-api" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="cpp-netlib-general">
-<h2>General<a class="headerlink" href="#cpp-netlib-general" title="Permalink to this headline">¶</a></h2>
+  <div class="section" id="http-client-api">
+<h1>HTTP Client API<a class="headerlink" href="#http-client-api" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="general">
+<h2>General<a class="headerlink" href="#general" title="Permalink to this headline">¶</a></h2>
 <p><tt class="xref py py-mod docutils literal"><span class="pre">cpp-netlib</span></tt> includes and implements a number of HTTP clients that you can
 use and embed in your own applications. All of the HTTP client implementations:</p>
 <blockquote>
@@ -95,8 +81,8 @@ implementations.</p>
 <p>As of 0.9.1 the default implementation for the <tt class="xref py py-mod docutils literal"><span class="pre">cpp-netlib</span></tt> HTTP client is
 asynchronous.</p>
 </div>
-<div class="section" id="cpp-netlib-implementations">
-<h2>Implementations<a class="headerlink" href="#cpp-netlib-implementations" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="implementations">
+<h2>Implementations<a class="headerlink" href="#implementations" title="Permalink to this headline">¶</a></h2>
 <p>There is a single user-facing template class named <tt class="docutils literal"><span class="pre">basic_client</span></tt> which takes
 three template parameters:</p>
 <blockquote>
@@ -120,24 +106,24 @@ the HTTP client implementation provided by <tt class="xref py py-mod docutils li
 <col width="58%" />
 </colgroup>
 <thead valign="bottom">
-<tr><th class="head">Tag</th>
+<tr class="row-odd"><th class="head">Tag</th>
 <th class="head">Description</th>
 </tr>
 </thead>
 <tbody valign="top">
-<tr><td>http_default_8bit_tcp_resolve</td>
+<tr class="row-even"><td>http_default_8bit_tcp_resolve</td>
 <td>This is the default HTTP implementation tag
 that resolves addresses with a TCP resolver
 and provides a synchronous/blocking HTTP
 client interface.</td>
 </tr>
-<tr><td>http_default_8bit_udp_resolve</td>
+<tr class="row-odd"><td>http_default_8bit_udp_resolve</td>
 <td>This is similar to the above tag except that
 it specifies the HTTP client to use a UDP
 resolver. It also provides a synchronous/
 blocking HTTP client interface.</td>
 </tr>
-<tr><td>http_keepalive_8bit_tcp_resolve</td>
+<tr class="row-even"><td>http_keepalive_8bit_tcp_resolve</td>
 <td>This tag specifies that the HTTP client by
 default will keep connections to the server
 alive. It only makes sense if the
@@ -147,13 +133,13 @@ causes the HTTP client to resolve using a
 TCP resolver and provides a synchronous/
 blocking HTTP client interface.</td>
 </tr>
-<tr><td>http_keepalive_8bit_udp_resolve</td>
+<tr class="row-odd"><td>http_keepalive_8bit_udp_resolve</td>
 <td>This is similar to the above tag except that
 it specifies the HTTP client to use a UDP
 resolver. It also provides a synchronous/
 blocking HTTP client interface.</td>
 </tr>
-<tr><td>http_async_8bit_tcp_resolve</td>
+<tr class="row-even"><td>http_async_8bit_tcp_resolve</td>
 <td>This tag provides an active HTTP client
 object implementation that uses a TCP
 resolver. Response objects returned will
@@ -162,7 +148,7 @@ shared futures to hold values. Users don&#8217;t
 have to see this as they are implementation
 details.</td>
 </tr>
-<tr><td>http_async_8bit_udp_resolve</td>
+<tr class="row-odd"><td>http_async_8bit_udp_resolve</td>
 <td>This is similar to the above tag except that
 specifies the HTTP client to use a UDP
 resolver.</td>
@@ -176,8 +162,8 @@ introduced by the tags. This pattern is shown below:</p>
 <p>For example, the tag <tt class="docutils literal"><span class="pre">http_default_8bit_tcp_resolve</span></tt> indicates the protocol
 <tt class="docutils literal"><span class="pre">http</span></tt>, a modifier <tt class="docutils literal"><span class="pre">default</span></tt>, a character width of <tt class="docutils literal"><span class="pre">8bit</span></tt>, and a resolve
 strategy of <tt class="docutils literal"><span class="pre">tcp_resolve</span></tt>.</p>
-<div class="section" id="cpp-netlib-synchronous-clients">
-<h3>Synchronous Clients<a class="headerlink" href="#cpp-netlib-synchronous-clients" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="synchronous-clients">
+<h3>Synchronous Clients<a class="headerlink" href="#synchronous-clients" title="Permalink to this headline">¶</a></h3>
 <p>Of the client tags shown in the table, the following makes the <tt class="docutils literal"><span class="pre">basic_client</span></tt>
 behave as a fully synchronous client.</p>
 <blockquote>
@@ -198,8 +184,8 @@ are encountered in the performance of the HTTP requests.</p>
 external synchronization to use synchronous client implementations.</p>
 </div>
 </div>
-<div class="section" id="cpp-netlib-asynchronous-clients">
-<h3>Asynchronous Clients<a class="headerlink" href="#cpp-netlib-asynchronous-clients" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="asynchronous-clients">
+<h3>Asynchronous Clients<a class="headerlink" href="#asynchronous-clients" title="Permalink to this headline">¶</a></h3>
 <p>The following tags specify the <tt class="docutils literal"><span class="pre">basic_client</span></tt> to behave in an asynchronous
 manner:</p>
 <blockquote>
@@ -223,10 +209,27 @@ many threads. Each request starts a sequence of asynchronous operations
 dedicated to that request. The client does not re-cycle connections and uses
 a one-request-one-connection model.</p>
 </div>
+<p>When an asynchronous client object is destroyed, it waits for all pending
+asynchronous operations to finish. Errors encountered during operations on
+retrieving data from the response objects cause exceptions to be thrown &#8211;
+therefore it is best that if a client object is constructed, it should outlive
+the response object or be outside the try-catch block handling the errors from
+operations on responses. In code, usage should look like the following:</p>
+<div class="highlight-c++"><div class="highlight"><pre><span class="n">http</span><span class="o">::</span><span class="n">client</span> <span class="n">client</span><span class="p">;</span>
+<span class="n">try</span> <span class="p">{</span>
+  <span class="n">http</span><span class="o">::</span><span class="n">client</span><span class="o">::</span><span class="n">response</span> <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">&quot;http://www.example.com/&quot;</span><span class="p">);</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">body</span><span class="p">(</span><span class="n">response</span><span class="p">);</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">exception</span><span class="o">&amp;</span> <span class="n">e</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c1">// deal with exceptions here</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A common mistake is to declare the client inside the try block which invokes
+undefined behavior when errors arise from the handling of response objects.</p>
 </div>
 </div>
-<div class="section" id="cpp-netlib-member-functions">
-<h2>Member Functions<a class="headerlink" href="#cpp-netlib-member-functions" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="member-functions">
+<h2>Member Functions<a class="headerlink" href="#member-functions" title="Permalink to this headline">¶</a></h2>
 <p>In this section we assume that the following typedef is in effect:</p>
 <div class="highlight-c++"><div class="highlight"><pre><span class="k">typedef</span> <span class="n">boost</span><span class="o">::</span><span class="n">network</span><span class="o">::</span><span class="n">http</span><span class="o">::</span><span class="n">basic_client</span><span class="o">&lt;</span>
     <span class="n">boost</span><span class="o">::</span><span class="n">network</span><span class="o">::</span><span class="n">http</span><span class="o">::</span><span class="n">tags</span><span class="o">::</span><span class="n">http_default_8bit_udp_resolve</span>
@@ -248,17 +251,16 @@ for code that used to rely on cpp-netlib being a header-only library, but can
 inhibited by defining the <tt class="docutils literal"><span class="pre">BOOST_NETWORK_NO_LIB</span></tt> preprocessor macro before
 including any cpp-netlib header.</p>
 </div>
-<div class="section" id="cpp-netlib-constructors">
-<h3>Constructors<a class="headerlink" href="#cpp-netlib-constructors" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="constructors">
+<h3>Constructors<a class="headerlink" href="#constructors" title="Permalink to this headline">¶</a></h3>
 <p>The client implementation can be default constructed, or customized at
 initialization.</p>
 <dl class="docutils">
 <dt><tt class="docutils literal"><span class="pre">client()</span></tt></dt>
 <dd>Default constructor.</dd>
-<dt><tt class="docutils literal"><span class="pre">client(boost::asio::io_service</span> <span class="pre">&amp;</span> <span class="pre">io_service)</span></tt></dt>
-<dd>Construct a client to use an existing Boost.Asio <tt class="docutils literal"><span class="pre">io_service</span></tt> instance.</dd>
-<dt><tt class="docutils literal"><span class="pre">template</span> <span class="pre">&lt;class</span> <span class="pre">ArgPack&gt;</span> <span class="pre">client(ArgPack</span> <span class="pre">const</span> <span class="pre">&amp;</span> <span class="pre">args)</span></tt></dt>
-<dd>Pass in an argument pack. See supported parameters in the table below.</dd>
+<dt><tt class="docutils literal"><span class="pre">explicit</span> <span class="pre">client(client::options</span> <span class="pre">const</span> <span class="pre">&amp;)</span></tt></dt>
+<dd>Constructor taking a <tt class="docutils literal"><span class="pre">client_options&lt;Tag&gt;</span></tt> object. The following table
+shows the options you can set on a <tt class="docutils literal"><span class="pre">client_options&lt;Tag&gt;</span></tt> instance.</dd>
 </dl>
 <table border="1" class="docutils">
 <colgroup>
@@ -267,13 +269,13 @@ initialization.</p>
 <col width="32%" />
 </colgroup>
 <thead valign="bottom">
-<tr><th class="head">Parameter Name</th>
+<tr class="row-odd"><th class="head">Parameter Name</th>
 <th class="head">Type</th>
 <th class="head">Description</th>
 </tr>
 </thead>
 <tbody valign="top">
-<tr><td>_follow_redirects</td>
+<tr class="row-even"><td>follow_redirects</td>
 <td><tt class="docutils literal"><span class="pre">bool</span></tt></td>
 <td>Boolean to specify
 whether the client
@@ -281,7 +283,7 @@ should follow HTTP
 redirects. Default is
 <tt class="docutils literal"><span class="pre">false</span></tt>.</td>
 </tr>
-<tr><td>_cache_resolved</td>
+<tr class="row-odd"><td>cache_resolved</td>
 <td><tt class="docutils literal"><span class="pre">bool</span></tt></td>
 <td>Boolean to specify
 whether the client
@@ -289,21 +291,20 @@ should cache resolved
 endpoints. The default
 is <tt class="docutils literal"><span class="pre">false</span></tt>.</td>
 </tr>
-<tr><td>_io_service</td>
-<td><tt class="docutils literal"><span class="pre">boost::asio::io_service</span> <span class="pre">&amp;</span></tt></td>
-<td>Reference to an
-instance of a
+<tr class="row-even"><td>io_service</td>
+<td><tt class="docutils literal"><span class="pre">shared_ptr&lt;io_service&gt;</span></tt></td>
+<td>Shared pointer to a
 Boost.Asio
 <tt class="docutils literal"><span class="pre">io_service</span></tt>.</td>
 </tr>
-<tr><td>_openssl_certificate</td>
+<tr class="row-odd"><td>openssl_certificate</td>
 <td>string</td>
 <td>The filename of the
 certificate to load for
 the SSL connection for
 verification.</td>
 </tr>
-<tr><td>_openssl_verify_path</td>
+<tr class="row-even"><td>openssl_verify_path</td>
 <td>string</td>
 <td>The directory from
 which the certificate
@@ -315,24 +316,26 @@ located.</td>
 <p>To use the above supported named parameters, you&#8217;ll have code that looks like
 the following:</p>
 <div class="highlight-c++"><div class="highlight"><pre><span class="k">using</span> <span class="k">namespace</span> <span class="n">boost</span><span class="o">::</span><span class="n">network</span><span class="o">::</span><span class="n">http</span><span class="p">;</span> <span class="c1">// parameters are in this namespace</span>
-<span class="n">boost</span><span class="o">::</span><span class="n">asio</span><span class="o">::</span><span class="n">io_service</span> <span class="n">my_io_service</span><span class="p">;</span>
-<span class="n">client</span> <span class="n">client_</span><span class="p">(</span><span class="n">_follow_redirects</span><span class="o">=</span><span class="kc">true</span><span class="p">,</span> <span class="n">_cache_resolved</span><span class="o">=</span><span class="kc">true</span><span class="p">,</span>
-               <span class="n">_io_service</span><span class="o">=</span><span class="n">my_io_service</span>
-               <span class="p">,</span> <span class="n">_openssl_certificate</span><span class="o">=</span><span class="s">&quot;/tmp/my-cert&quot;</span>
-               <span class="p">,</span> <span class="n">_openssl_verify_path</span><span class="o">=</span><span class="s">&quot;/tmp/ca-certs/&quot;</span><span class="p">);</span>
+<span class="n">client</span><span class="o">::</span><span class="n">options</span> <span class="n">options</span><span class="p">;</span>
+<span class="n">options</span><span class="p">.</span><span class="n">follow_redirects</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span>
+       <span class="p">.</span><span class="n">cache_resolved</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span>
+       <span class="p">.</span><span class="n">io_service</span><span class="p">(</span><span class="n">boost</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">boost</span><span class="o">::</span><span class="n">asio</span><span class="o">::</span><span class="n">io_service</span><span class="o">&gt;</span><span class="p">())</span>
+       <span class="p">.</span><span class="n">openssl_certificate</span><span class="p">(</span><span class="s">&quot;/tmp/my-cert&quot;</span><span class="p">)</span>
+       <span class="p">.</span><span class="n">openssl_verify_path</span><span class="p">(</span><span class="s">&quot;/tmp/ca-certs&quot;</span><span class="p">);</span>
+<span class="n">client</span> <span class="nf">client_</span><span class="p">(</span><span class="n">options</span><span class="p">);</span>
 <span class="c1">// use client_ as normal from here on out.</span>
 </pre></div>
 </div>
 </div>
-<div class="section" id="cpp-netlib-http-methods">
-<h3>HTTP Methods<a class="headerlink" href="#cpp-netlib-http-methods" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="http-methods">
+<h3>HTTP Methods<a class="headerlink" href="#http-methods" title="Permalink to this headline">¶</a></h3>
 <p>The client implementation supports various HTTP methods. The following
 constructs assume that a client has been properly constructed named <tt class="docutils literal"><span class="pre">client_</span></tt>
 and that there is an appropriately constructed request object named <tt class="docutils literal"><span class="pre">request_</span></tt>
 and that there is an appropriately constructed response object named
 <tt class="docutils literal"><span class="pre">response_</span></tt> like the following:</p>
 <div class="highlight-c++"><div class="highlight"><pre><span class="k">using</span> <span class="k">namespace</span> <span class="n">boost</span><span class="o">::</span><span class="n">network</span><span class="o">::</span><span class="n">http</span><span class="p">;</span>  <span class="c1">// parameters are here</span>
-<span class="n">client</span> <span class="n">client_</span><span class="p">();</span>
+<span class="n">client</span> <span class="nf">client_</span><span class="p">();</span>
 <span class="n">client</span><span class="o">::</span><span class="n">request</span> <span class="n">request_</span><span class="p">(</span><span class="s">&quot;http://cpp-netib.github.com/&quot;</span><span class="p">);</span>
 <span class="n">client</span><span class="o">::</span><span class="n">response</span> <span class="n">response_</span><span class="p">;</span>
 </pre></div>
@@ -340,7 +343,7 @@ and that there is an appropriately constructed response object named
 <dl class="docutils">
 <dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.get(request_)</span></tt></dt>
 <dd>Perform an HTTP GET request.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.get(request_,</span> <span class="pre">_body_handler=callback)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.get(request_,</span> <span class="pre">callback)</span></tt></dt>
 <dd>Perform an HTTP GET request, and have the body chunks be handled by the
 <tt class="docutils literal"><span class="pre">callback</span></tt> parameter. The signature of <tt class="docutils literal"><span class="pre">callback</span></tt> should be the following:
 <tt class="docutils literal"><span class="pre">void(iterator_range&lt;char</span> <span class="pre">const</span> <span class="pre">*&gt;</span> <span class="pre">const</span> <span class="pre">&amp;,</span> <span class="pre">boost::system::error_code</span> <span class="pre">const</span>
@@ -350,7 +353,7 @@ and that there is an appropriately constructed response object named
 <dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_)</span></tt></dt>
 <dd>Perform an HTTP POST, use the data already set in the request object which
 includes the headers, and the body.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_,</span> <span class="pre">_body_handler=callback)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_,</span> <span class="pre">callback)</span></tt></dt>
 <dd>Perform an HTTP POST request, and have the body chunks be handled by the
 <tt class="docutils literal"><span class="pre">callback</span></tt> parameter. The signature of <tt class="docutils literal"><span class="pre">callback</span></tt> should be the following:
 <tt class="docutils literal"><span class="pre">void(iterator_range&lt;char</span> <span class="pre">const</span> <span class="pre">*&gt;</span> <span class="pre">const</span> <span class="pre">&amp;,</span> <span class="pre">boost::system::error_code</span> <span class="pre">const</span>
@@ -359,18 +362,18 @@ includes the headers, and the body.</dd>
 <dd>Body is a string of type <tt class="docutils literal"><span class="pre">boost::network::string&lt;Tag&gt;::type</span></tt> where <tt class="docutils literal"><span class="pre">Tag</span></tt>
 is the HTTP Client&#8217;s <tt class="docutils literal"><span class="pre">Tag</span></tt>. The default content-type used is
 <tt class="docutils literal"><span class="pre">x-application/octet-stream</span></tt>.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_,</span> <span class="pre">body,</span> <span class="pre">_body_handler=callback)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_,</span> <span class="pre">body,</span> <span class="pre">callback)</span></tt></dt>
 <dd>Body is a string of type <tt class="docutils literal"><span class="pre">boost::network::string&lt;Tag&gt;::type</span></tt> where <tt class="docutils literal"><span class="pre">Tag</span></tt>
 is the HTTP Client&#8217;s <tt class="docutils literal"><span class="pre">Tag</span></tt>. The default content-type used is
 <tt class="docutils literal"><span class="pre">x-application/octet-stream</span></tt>. Have the response body chunks be handled by
 the <tt class="docutils literal"><span class="pre">callback</span></tt> parameter. The signature of <tt class="docutils literal"><span class="pre">callback</span></tt> should be the
 following: <tt class="docutils literal"><span class="pre">void(iterator_range&lt;char</span> <span class="pre">const</span> <span class="pre">*&gt;</span> <span class="pre">const</span> <span class="pre">&amp;,</span>
 <span class="pre">boost::system::error_code</span> <span class="pre">const</span> <span class="pre">&amp;)</span></tt>.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_,</span> <span class="pre">content_type,</span> <span class="pre">body)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_,</span> <span class="pre">body,</span> <span class="pre">content_type)</span></tt></dt>
 <dd>The body and content_type parameters are of type
 <tt class="docutils literal"><span class="pre">boost::network::string&lt;Tag&gt;::type</span></tt> where <tt class="docutils literal"><span class="pre">Tag</span></tt> is the HTTP Client&#8217;s
 <tt class="docutils literal"><span class="pre">Tag</span></tt>. This uses the request object&#8217;s other headers.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_,</span> <span class="pre">content_type,</span> <span class="pre">body,</span> <span class="pre">_body_handler=callback)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.post(request_,</span> <span class="pre">body,</span> <span class="pre">content_type,</span> <span class="pre">callback)</span></tt></dt>
 <dd>The body and content_type parameters are of type
 <tt class="docutils literal"><span class="pre">boost::network::string&lt;Tag&gt;::type</span></tt> where <tt class="docutils literal"><span class="pre">Tag</span></tt> is the HTTP Client&#8217;s
 <tt class="docutils literal"><span class="pre">Tag</span></tt>. This uses the request object&#8217;s other headers. Have the response
@@ -380,7 +383,7 @@ body chunks be handled by the <tt class="docutils literal"><span class="pre">cal
 <dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_)</span></tt></dt>
 <dd>Perform an HTTP PUT, use the data already set in the request object which
 includes the headers, and the body.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_,</span> <span class="pre">_body_handler=callback)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_,</span> <span class="pre">callback)</span></tt></dt>
 <dd>Perform an HTTP PUT request, and have the body chunks be handled by the
 <tt class="docutils literal"><span class="pre">callback</span></tt> parameter. The signature of <tt class="docutils literal"><span class="pre">callback</span></tt> should be the following:
 <tt class="docutils literal"><span class="pre">void(iterator_range&lt;char</span> <span class="pre">const</span> <span class="pre">*&gt;</span> <span class="pre">const</span> <span class="pre">&amp;,</span> <span class="pre">boost::system::error_code</span> <span class="pre">const</span>
@@ -389,18 +392,18 @@ includes the headers, and the body.</dd>
 <dd>Body is a string of type <tt class="docutils literal"><span class="pre">boost::network::string&lt;Tag&gt;::type</span></tt> where <tt class="docutils literal"><span class="pre">Tag</span></tt>
 is the HTTP Client&#8217;s <tt class="docutils literal"><span class="pre">Tag</span></tt>. The default content-type used is
 <tt class="docutils literal"><span class="pre">x-application/octet-stream</span></tt>.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_,</span> <span class="pre">body,</span> <span class="pre">_body_handler=callback)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_,</span> <span class="pre">body,</span> <span class="pre">callback)</span></tt></dt>
 <dd>Body is a string of type <tt class="docutils literal"><span class="pre">boost::network::string&lt;Tag&gt;::type</span></tt> where <tt class="docutils literal"><span class="pre">Tag</span></tt>
 is the HTTP Client&#8217;s <tt class="docutils literal"><span class="pre">Tag</span></tt>. The default content-type used is
 <tt class="docutils literal"><span class="pre">x-application/octet-stream</span></tt>. Have the response body chunks be handled by
 the <tt class="docutils literal"><span class="pre">callback</span></tt> parameter. The signature of <tt class="docutils literal"><span class="pre">callback</span></tt> should be the
 following: <tt class="docutils literal"><span class="pre">void(iterator_range&lt;char</span> <span class="pre">const</span> <span class="pre">*&gt;</span> <span class="pre">const</span> <span class="pre">&amp;,</span>
 <span class="pre">boost::system::error_code</span> <span class="pre">const</span> <span class="pre">&amp;)</span></tt>.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_,</span> <span class="pre">content_type,</span> <span class="pre">body)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_,</span> <span class="pre">body,</span> <span class="pre">content_type)</span></tt></dt>
 <dd>The body and content_type parameters are of type
 <tt class="docutils literal"><span class="pre">boost::network::string&lt;Tag&gt;::type</span></tt> where <tt class="docutils literal"><span class="pre">Tag</span></tt> is the HTTP Client&#8217;s
 <tt class="docutils literal"><span class="pre">Tag</span></tt>. This uses the request object&#8217;s other headers.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_,</span> <span class="pre">content_type,</span> <span class="pre">body,</span> <span class="pre">_body_handler=callback)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.put(request_,</span> <span class="pre">body,</span> <span class="pre">content_type,</span> <span class="pre">body_handler=callback)</span></tt></dt>
 <dd>The body and content_type parameters are of type
 <tt class="docutils literal"><span class="pre">boost::network::string&lt;Tag&gt;::type</span></tt> where <tt class="docutils literal"><span class="pre">Tag</span></tt> is the HTTP Client&#8217;s
 <tt class="docutils literal"><span class="pre">Tag</span></tt>. This uses the request object&#8217;s other headers. Have the response
@@ -409,22 +412,22 @@ body chunks be handled by the <tt class="docutils literal"><span class="pre">cal
 <span class="pre">&amp;,</span> <span class="pre">boost::system::error_code</span> <span class="pre">const</span> <span class="pre">&amp;)</span></tt>.</dd>
 <dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.delete_(request_)</span></tt></dt>
 <dd>Perform an HTTP DELETE request.</dd>
-<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.delete_(request_,</span> <span class="pre">_body_handler=callback)</span></tt></dt>
+<dt><tt class="docutils literal"><span class="pre">response_</span> <span class="pre">=</span> <span class="pre">client_.delete_(request_,</span> <span class="pre">body_handler=callback)</span></tt></dt>
 <dd>Perform an HTTP DELETE request, and have the response body chunks be handled
 by the <tt class="docutils literal"><span class="pre">callback</span></tt> parameter. The signature of <tt class="docutils literal"><span class="pre">callback</span></tt> should be the
 following: <tt class="docutils literal"><span class="pre">void(iterator_range&lt;char</span> <span class="pre">const</span> <span class="pre">*&gt;</span> <span class="pre">const</span> <span class="pre">&amp;,</span>
 <span class="pre">boost::system::error_code</span> <span class="pre">const</span> <span class="pre">&amp;)</span></tt>.</dd>
 </dl>
 </div>
-<div class="section" id="cpp-netlib-client-specific">
-<h3>Client-Specific<a class="headerlink" href="#cpp-netlib-client-specific" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="client-specific">
+<h3>Client-Specific<a class="headerlink" href="#client-specific" title="Permalink to this headline">¶</a></h3>
 <dl class="docutils">
 <dt><tt class="docutils literal"><span class="pre">client_.clear_resolved_cache()</span></tt></dt>
 <dd>Clear the cache of resolved endpoints.</dd>
 </dl>
 </div>
-<div class="section" id="cpp-netlib-streaming-body-handler">
-<h3>Streaming Body Handler<a class="headerlink" href="#cpp-netlib-streaming-body-handler" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="streaming-body-handler">
+<h3>Streaming Body Handler<a class="headerlink" href="#streaming-body-handler" title="Permalink to this headline">¶</a></h3>
 <p>As of v0.9.1 the library now offers a way to support a streaming body callback
 function in all HTTP requests that expect a body part (GET, PUT, POST, DELETE).
 A convenience macro is also provided to make callback handlers easier to write.
@@ -449,7 +452,7 @@ are compatible with the callback function requirements.</p>
 <span class="c1">// somewhere else</span>
 <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">some_string</span><span class="p">;</span>
 <span class="n">response_</span> <span class="o">=</span> <span class="n">client_</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">request</span><span class="p">(</span><span class="s">&quot;http://cpp-netlib.github.com/&quot;</span><span class="p">),</span>
-                        <span class="n">_body_handler</span><span class="o">=</span><span class="n">body_handler</span><span class="p">(</span><span class="n">some_string</span><span class="p">));</span>
+                        <span class="n">body_handler</span><span class="p">(</span><span class="n">some_string</span><span class="p">));</span>
 </pre></div>
 </div>
 <p>You can also use if for standalone functions instead if you don&#8217;t want or need
@@ -464,7 +467,7 @@ to create a function object.</p>
 
 <span class="c1">// somewhere else</span>
 <span class="n">response_</span> <span class="o">=</span> <span class="n">client_</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">request</span><span class="p">(</span><span class="s">&quot;http://cpp-netlib.github.com/&quot;</span><span class="p">),</span>
-                        <span class="n">_body_handler</span><span class="o">=</span><span class="n">print_body</span><span class="p">);</span>
+                        <span class="n">print_body</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>The <tt class="docutils literal"><span class="pre">BOOST_NETWORK_HTTP_BODY_CALLBACK</span></tt> macro is defined in
@@ -477,10 +480,6 @@ to create a function object.</p>
           </div>
         </div>
       </div>
-      
-        
-        <div class="yui-b" id="sidebar">
-          
       <div class="sphinxsidebar">
         <div class="sphinxsidebarwrapper">
   <h3><a href="../contents.html">Table Of Contents</a></h3>
@@ -503,36 +502,16 @@ to create a function object.</p>
 </li>
 </ul>
 
-  <h3>Browse</h3>
-  <ul>
-    
-      <li>Prev: <a href="../reference.html">Reference Manual</a></li>
-    
-    
-      <li>Next: <a href="http_request.html">HTTP Request</a></li>
-    
-  </ul>
-  <h3>You are here:</h3>
-  <ul>
-      <li>
-        <a href="../index.html">cpp-netlib v0.9.3</a>
-        
-          <ul><li><a href="../reference.html">Reference Manual</a>
-        
-        <ul><li>HTTP Client API</li></ul>
-        </li></ul>
-      </li>
-  </ul>
-
-  <h3>This Page</h3>
-  <ul class="this-page-menu">
-    <li><a href="../_sources/reference/http_client.txt"
-           rel="nofollow">Show Source</a></li>
-  </ul>
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="../reference.html"
+                        title="previous chapter">Reference Manual</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="http_request.html"
+                        title="next chapter">HTTP Request</a></p>
 <div id="searchbox" style="display: none">
   <h3>Quick search</h3>
     <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" size="18" />
+      <input type="text" name="q" />
       <input type="submit" value="Go" />
       <input type="hidden" name="check_keywords" value="yes" />
       <input type="hidden" name="area" value="default" />
@@ -544,25 +523,25 @@ to create a function object.</p>
 <script type="text/javascript">$('#searchbox').show(0);</script>
         </div>
       </div>
-        </div>
-      
-    </div>
-
-    <div id="ft">
-      <div class="nav">
-    &laquo; <a href="../reference.html" title="Reference Manual">previous</a>
-     |
-    <a href="../reference.html" title="Reference Manual" accesskey="U">up</a>
-   |
-    <a href="http_request.html" title="HTTP Request">next</a> &raquo;</div>
-    </div>
-  </div>
-
       <div class="clearer"></div>
     </div>
-  <div class="footer">
-      documentation automatically generated by <a href="http://sphinx.pocoo.org">Sphinx</a> | style mostly stolen from <a href="http://lettuce.it">lettuce.it</a>
-  </div>
-
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="http_request.html" title="HTTP Request"
+             >next</a></li>
+        <li class="right" >
+          <a href="../reference.html" title="Reference Manual"
+             >previous</a> |</li>
+        <li><a href="../contents.html">cpp-netlib v0.10.0</a> &raquo;</li>
+          <li><a href="../reference.html" >Reference Manual</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+        &copy; Copyright 2008-2013, Glyn Matthews, Dean Michael Berris; 2013 Google, Inc..
+      Last updated on Jul 04, 2013.
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2b1.
+    </div>
   </body>
 </html>

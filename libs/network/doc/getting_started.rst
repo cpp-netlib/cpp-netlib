@@ -7,7 +7,12 @@
 Downloading an official release
 ===============================
 
-All stable versions of :mod:`cpp-netlib` can be downloaded from
+You can find links to the latest official release from the project's official
+website:
+
+    http://cpp-netlib.org/
+
+All previous stable versions of :mod:`cpp-netlib` can be downloaded from
 Github_ from this url:
 
     http://github.com/cpp-netlib/cpp-netlib/downloads
@@ -65,7 +70,7 @@ Getting Boost
 =============
 
 :mod:`cpp-netlib` depends on Boost_.  It should work for any version
-of Boost above 1.45.0.  If Boost is not installed on your system, the
+of Boost above 1.50.0.  If Boost is not installed on your system, the
 latest package can be found on the `Boost web-site`_.  The environment
 variable ``BOOST_ROOT`` must be defined, which must be the full path
 name of the top directory of the Boost distribution.  Although Boost
