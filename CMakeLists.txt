@@ -9,6 +9,13 @@ project(CPP-NETLIB)
 option (BOOST_DYN_LINK
   "Build the project using dynamic linking for the boost testing libs"
   OFF)
+option (BUILD_TESTS
+  "Build the project tests"
+  ON)
+option (BUILD_EXAMPLES,
+  "Build the project examples"
+  ON)
+
 if (BOOST_DYN_LINK)
   message ("Linking boost testing libs dynamically...")
   add_definitions(-DBOOST_TEST_DYN_LINK)
@@ -17,9 +24,17 @@ elseif (BOOST_DYN_LINK)
 endif(BOOST_DYN_LINK)
 
 set(Boost_USE_MULTI_THREADED ON)
-find_package( Boost 1.45.0 REQUIRED unit_test_framework system regex date_time thread filesystem program_options chrono )
+find_package( Boost 1.45.0 REQUIRED system regex date_time thread filesystem program_options )
 find_package( OpenSSL )
 find_package( Threads )
+
+if (BUILD_EXAMPLES)
+    find_package( Boost 1.45.0 REQUIRED chrono)
+endif(BUILD_EXAMPLES)
+if (BUILD_TESTS)
+    find_package( Boost 1.45.0 REQUIRED unit_test_framework)
+endif(BUILD_TESTS)
+
 set(CMAKE_VERBOSE_MAKEFILE true)
 
 if (CMAKE_BUILD_TYPE MATCHES Debug)
@@ -45,11 +60,15 @@ if (Boost_FOUND)
     include_directories(${Boost_INCLUDE_DIRS})
     enable_testing()
     add_subdirectory(libs/network/src)
-    add_subdirectory(libs/network/test)
-    if (NOT MSVC)
-      add_subdirectory(libs/mime/test)
-    endif(NOT MSVC)
-    add_subdirectory(libs/network/example)
+    if (BUILD_TESTS)
+      add_subdirectory(libs/network/test)
+      if (NOT MSVC)
+        add_subdirectory(libs/mime/test)
+      endif(NOT MSVC)
+    endif(BUILD_TESTS)
+    if (BUILD_EXAMPLES)
+      add_subdirectory(libs/network/example)
+    endif(BUILD_EXAMPLES)
 endif(Boost_FOUND)
 
 if (MSVC)
