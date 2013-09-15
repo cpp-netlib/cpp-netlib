@@ -73,7 +73,7 @@ namespace boost { namespace network { namespace http {
         struct is_connection_close {
             template <class Header>
             bool operator()(Header const & header) {
-                return boost::to_lower_copy(header.name) == "content-length"
+                return boost::to_lower_copy(header.name) == "connection"
                     && boost::to_lower_copy(header.value) == "close";
             }
         };
