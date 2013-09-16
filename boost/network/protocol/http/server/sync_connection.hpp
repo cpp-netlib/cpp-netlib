@@ -33,12 +33,14 @@ namespace boost { namespace network { namespace http {
 
     template <class Tag, class Handler>
     struct sync_connection : boost::enable_shared_from_this<sync_connection<Tag,Handler> > {
-        sync_connection(boost::asio::io_service & service, Handler & handler)
+        sync_connection(boost::asio::io_service & service, Handler & handler,
+                        const boost::posix_time::seconds keepalive_timeout)
         : service_(service)
         , handler_(handler)
         , socket_(service_)
         , wrapper_(service_)
         , timeout_timer_(service_)
+        , keepalive_timeout_(keepalive_timeout)
         {
         }
 
@@ -59,7 +61,7 @@ namespace boost { namespace network { namespace http {
                                      socket_.remote_endpoint().port());
             builder_list_.get_new();
             
-            timeout_timer_.expires_from_now(boost::posix_time::seconds(15));
+            timeout_timer_.expires_from_now(keepalive_timeout_);
             timeout_timer_.async_wait(
                 boost::bind(
                     &sync_connection<Tag,Handler>::handle_close,
@@ -88,7 +90,8 @@ namespace boost { namespace network { namespace http {
         boost::asio::ip::tcp::socket socket_;
         boost::asio::io_service::strand wrapper_;
         boost::asio::deadline_timer timeout_timer_;
-        
+        const boost::posix_time::seconds keepalive_timeout_;
+
         typedef boost::array<char,BOOST_NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE> buffer_type;
         buffer_type buffer_;
 
@@ -180,7 +183,7 @@ namespace boost { namespace network { namespace http {
 
         void handle_read(boost::system::error_code const &ec, size_t bytes_transferred) {
             if (!ec) {
-                if (timeout_timer_.expires_from_now(boost::posix_time::seconds(15)) != 1) {
+                if (timeout_timer_.expires_from_now(keepalive_timeout_) != 1) {
                     return;
                 }
                 
