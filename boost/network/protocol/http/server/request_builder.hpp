@@ -183,7 +183,7 @@ namespace boost { namespace network { namespace http {
     };
      
     template <class Tag>
-    struct request_builder_list : public std::list< request_builder<Tag> > {
+    struct request_builder_list {
         typedef typename std::list< request_builder<Tag> >::value_type value_type;
         typedef typename std::list< request_builder<Tag> >::reference reference;
         
@@ -193,15 +193,17 @@ namespace boost { namespace network { namespace http {
         }
         
         reference current() {
-            return this->back();
+            return list_.back();
         }
         
         reference get_new() {
-            this->push_back(get_builder());
-            return this->back();
+            list_.push_back(get_builder());
+            return list_.back();
         }
         
         private:
+        std::list< request_builder<Tag> > list_;
+        
         std::string source_;
         short unsigned int source_port_;
         
