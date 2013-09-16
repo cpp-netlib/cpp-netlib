@@ -88,7 +88,7 @@ struct server_options {
   server_options &non_blocking_io(bool v) { non_blocking_io_ = v; return *this; }
   server_options &linger(bool v) { linger_ = v; return *this; }
   server_options &linger_timeout(size_t v) { linger_timeout_ = v; return *this; }
-  server_options &keepalive_timeout(long v) { keepalive_timeout_ = v; return *this; }
+  server_options &keepalive_timeout(boost::posix_time::seconds v) { keepalive_timeout_ = v; return *this; }
   server_options &receive_buffer_size(boost::asio::socket_base::receive_buffer_size v) { receive_buffer_size_ = v; return *this; }
   server_options &send_buffer_size(boost::asio::socket_base::send_buffer_size v) { send_buffer_size_ = v; return *this; }
   server_options &receive_low_watermark(boost::asio::socket_base::receive_low_watermark v) { receive_low_watermark_ = v; return *this; }
