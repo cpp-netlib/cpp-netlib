@@ -34,7 +34,7 @@ namespace boost { namespace network { namespace http {
     template <class Tag, class Handler>
     struct sync_connection : boost::enable_shared_from_this<sync_connection<Tag,Handler> > {
         sync_connection(boost::asio::io_service & service, Handler & handler,
-                        const boost::posix_time::seconds keepalive_timeout)
+                        boost::posix_time::seconds const keepalive_timeout)
         : service_(service)
         , handler_(handler)
         , socket_(service_)
@@ -90,7 +90,7 @@ namespace boost { namespace network { namespace http {
         boost::asio::ip::tcp::socket socket_;
         boost::asio::io_service::strand wrapper_;
         boost::asio::deadline_timer timeout_timer_;
-        const boost::posix_time::seconds keepalive_timeout_;
+        boost::posix_time::seconds const keepalive_timeout_;
 
         typedef boost::array<char,BOOST_NETWORK_HTTP_SERVER_CONNECTION_BUFFER_SIZE> buffer_type;
         buffer_type buffer_;
@@ -98,7 +98,7 @@ namespace boost { namespace network { namespace http {
         request_builder_list<Tag> builder_list_;
         typedef typename request_builder_list<Tag>::value_type request_builder_type;
 
-        void consume_buffer(buffer_type::iterator begin, buffer_type::iterator end, 
+        void consume_buffer(buffer_type::iterator begin, buffer_type::iterator const end, 
                             request_builder_type & request) {
             BOOST_ASSERT(begin != end);
 
@@ -161,13 +161,13 @@ namespace boost { namespace network { namespace http {
                 case request_builder_type::NEED_MORE_DATA:
                 {
                     socket_.async_read_some(
-                    boost::asio::buffer(buffer_),
-                    wrapper_.wrap(
-                        boost::bind(
-                            &sync_connection<Tag,Handler>::handle_read,
-                            this->shared_from_this(),
-                            boost::asio::placeholders::error,
-                            boost::asio::placeholders::bytes_transferred
+                        boost::asio::buffer(buffer_),
+                        wrapper_.wrap(
+                            boost::bind(
+                                &sync_connection<Tag,Handler>::handle_read,
+                                this->shared_from_this(),
+                                boost::asio::placeholders::error,
+                                boost::asio::placeholders::bytes_transferred
                             )
                         )
                     );
@@ -182,7 +182,7 @@ namespace boost { namespace network { namespace http {
             }
         }
 
-        void handle_read(boost::system::error_code const &ec, size_t bytes_transferred) {
+        void handle_read(boost::system::error_code const &ec, size_t const bytes_transferred) {
             if (!ec) {
                 if (timeout_timer_.expires_from_now(keepalive_timeout_) != 1) {
                     return;
@@ -196,13 +196,13 @@ namespace boost { namespace network { namespace http {
                 ));
 
                 request_builder_type & current_request = builder_list_.current();
-                buffer_type::iterator buffer_end = buffer_.data() + bytes_transferred;
+                buffer_type::iterator const buffer_end = buffer_.data() + bytes_transferred;
                 
                 consume_buffer(buffer_.data(), buffer_end, current_request);
             }
         }
 
-        void handle_write(boost::system::error_code const & ec, size_t bytes_transferred) { }
+        void handle_write(boost::system::error_code const & ec, size_t const bytes_transferred) { }
 
         void handle_close(boost::system::error_code const & ec) {
             if (ec != boost::asio::error::operation_aborted) {
