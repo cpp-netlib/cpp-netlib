@@ -60,7 +60,7 @@ namespace boost { namespace network { namespace http {
             builder_list_.set_source(socket_.remote_endpoint().address().to_string(),
                                      socket_.remote_endpoint().port());
             builder_list_.get_new();
-            
+
             timeout_timer_.expires_from_now(keepalive_timeout_);
             timeout_timer_.async_wait(
                 boost::bind(
@@ -83,7 +83,7 @@ namespace boost { namespace network { namespace http {
                     )
                 );
         }
-        
+
         private:
         boost::asio::io_service & service_;
         Handler & handler_;
@@ -100,11 +100,11 @@ namespace boost { namespace network { namespace http {
 
         void handle_residual_buffer(buffer_type::iterator begin, buffer_type::iterator end,
                                     request_builder_type & request) {         
-            assert(begin != end); 
+            assert(begin != end);
 
             buffer_type::iterator new_start = request.consume_buffer(begin, end);
 
-            switch(request.state()) {
+            switch (request.state()) {
                 case request_builder_type::COMPLETE:
                 {
                     timeout_timer_.cancel();
@@ -141,7 +141,7 @@ namespace boost { namespace network { namespace http {
 
                     request_builder_type & new_request = builder_list_.get_new();
 
-                    if(new_start != end) {
+                    if (new_start != end) {
                         handle_residual_buffer(new_start, end, new_request);
                     } else {
                         socket_.async_read_some(
@@ -186,19 +186,19 @@ namespace boost { namespace network { namespace http {
                 if (timeout_timer_.expires_from_now(keepalive_timeout_) != 1) {
                     return;
                 }
-                
+
                 timeout_timer_.async_wait(
                 boost::bind(
                     &sync_connection<Tag,Handler>::handle_close,
                     this->shared_from_this(),
                     boost::asio::placeholders::error
                 ));
-                
+
                 request_builder_type & current_request = builder_list_.current();
                 buffer_type::iterator buffer_end = buffer_.data() + bytes_transferred;
                 buffer_type::iterator new_start = current_request.consume_buffer(buffer_.data(), buffer_end);
-                
-                switch(current_request.state()) {
+
+                switch (current_request.state()) {
                      case request_builder_type::NEED_MORE_DATA:
                      {
                          socket_.async_read_some(
@@ -247,23 +247,23 @@ namespace boost { namespace network { namespace http {
                                    )
                              )
                          );
-                         
+
                          request_builder_type & new_request = builder_list_.get_new();
-                         
-                         if(new_start == buffer_end) {
+
+                         if (new_start != buffer_end) {
+                             handle_residual_buffer(new_start, buffer_end, new_request);
+                         } else {
                              socket_.async_read_some(
-                             boost::asio::buffer(buffer_),
-                             wrapper_.wrap(
-                                 boost::bind(
-                                     &sync_connection<Tag,Handler>::handle_read,
-                                     this->shared_from_this(),
-                                     boost::asio::placeholders::error,
-                                     boost::asio::placeholders::bytes_transferred
+                                 boost::asio::buffer(buffer_),
+                                 wrapper_.wrap(
+                                     boost::bind(
+                                         &sync_connection<Tag,Handler>::handle_read,
+                                         this->shared_from_this(),
+                                             boost::asio::placeholders::error,
+                                             boost::asio::placeholders::bytes_transferred
                                      )
                                  )
                              );
-                         } else {
-                             handle_residual_buffer(new_start, buffer_end, new_request);
                          }
                          break;
                      }

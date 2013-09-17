@@ -21,9 +21,9 @@ namespace boost { namespace network { namespace http {
     struct request_builder {
         typedef basic_request<Tag> request_type;
         typedef basic_response<Tag> response_type;
-        
+
         enum state_t { NEED_MORE_DATA, COMPLETE, WAIT_FOR_ANOTHER_REQUEST, BAD_REQUEST };
-        
+
         request_builder(std::string const source, short unsigned int const source_port)
         : state_(NEED_MORE_DATA)
         , content_length_()
@@ -32,24 +32,24 @@ namespace boost { namespace network { namespace http {
             request_.source = source;
             request_.source_port = source_port;
         }
-        
+
         state_t state() {
             return state_;
         }
-        
+
         request_type& request() {
             return request_;
         }
-        
+
         response_type& response() {
             return response_;
         }
-        
+
         template <typename InputIterator>
         InputIterator consume_buffer(InputIterator begin, InputIterator const end) {
             assert(state_ == NEED_MORE_DATA);
 
-            if(headers_complete_) {
+            if (headers_complete_) {
                 return parse_body(begin, end);
             } else {
                 InputIterator new_start = parse_headers(begin, end);
@@ -69,7 +69,7 @@ namespace boost { namespace network { namespace http {
                 return boost::to_lower_copy(header.name) == "content-length";
             }
         };
-        
+
         struct is_connection_close {
             template <class Header>
             bool operator()(Header const & header) {
@@ -77,7 +77,7 @@ namespace boost { namespace network { namespace http {
                     && boost::to_lower_copy(header.value) == "close";
             }
         };
-        
+
         inline bool connection_close() {
             typename std::vector<typename request_header<Tag>::type >::iterator it =
                 std::find_if(
@@ -87,11 +87,11 @@ namespace boost { namespace network { namespace http {
                     );
             return it != request_.headers.end();
         }
-        
+
         inline bool to_keep_alive() {
             return request_.http_version_major == 1 && request_.http_version_minor == 1;
         }
-        
+
         inline state_t is_complete() {
             if (to_keep_alive()) {
                 if (connection_close()) {
@@ -181,32 +181,32 @@ namespace boost { namespace network { namespace http {
         size_t content_length_;
         bool headers_complete_;
     };
-     
+
     template <class Tag>
     struct request_builder_list {
         typedef typename std::list< request_builder<Tag> >::value_type value_type;
         typedef typename std::list< request_builder<Tag> >::reference reference;
-        
+
         void set_source(std::string address, short unsigned int port) {
             source_ = address;
             source_port_ = port;
         }
-        
+
         reference current() {
             return list_.back();
         }
-        
+
         reference get_new() {
             list_.push_back(get_builder());
             return list_.back();
         }
-        
+
         private:
         std::list< request_builder<Tag> > list_;
-        
+
         std::string source_;
         short unsigned int source_port_;
-        
+
         value_type get_builder() {
             return value_type(source_, source_port_);
         }
