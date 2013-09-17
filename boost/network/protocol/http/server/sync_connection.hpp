@@ -100,7 +100,7 @@ namespace boost { namespace network { namespace http {
 
         void handle_residual_buffer(buffer_type::iterator begin, buffer_type::iterator end,
                                     request_builder_type & request) {         
-            assert(begin != end);
+            BOOST_ASSERT(begin != end);
 
             buffer_type::iterator new_start = request.consume_buffer(begin, end);
 
@@ -176,6 +176,7 @@ namespace boost { namespace network { namespace http {
                 case request_builder_type::BAD_REQUEST:
                 {
                     // TODO Log the error?
+                    BOOST_ASSERT(true);
                     break;
                 }
             }
@@ -269,6 +270,7 @@ namespace boost { namespace network { namespace http {
                      }
                      case request_builder_type::BAD_REQUEST:
                          // TODO Log the error?
+                         BOOST_ASSERT(true);
                          break;
                 }
             }

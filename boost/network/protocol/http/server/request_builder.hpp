@@ -47,7 +47,7 @@ namespace boost { namespace network { namespace http {
 
         template <typename InputIterator>
         InputIterator consume_buffer(InputIterator begin, InputIterator const end) {
-            assert(state_ == NEED_MORE_DATA);
+            BOOST_ASSERT(state_ == NEED_MORE_DATA);
 
             if (headers_complete_) {
                 return parse_body(begin, end);
