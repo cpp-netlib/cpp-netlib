@@ -14,6 +14,7 @@ add_executable(atom_reader atom/atom.cpp atom/main.cpp)
 add_executable(rss_reader rss/rss.cpp rss/main.cpp)
 add_executable(twitter_search twitter/search.cpp)
 add_executable(hello_world_server http/hello_world_server.cpp)
+add_executable(hello_world_async_server_with_work_queue http/hello_world_async_server_with_work_queue.cpp)
 add_executable(hello_world_client http/hello_world_client.cpp)
 if (UNIX)
   add_executable(fileserver http/fileserver.cpp)
@@ -74,6 +75,10 @@ target_link_libraries(hello_world_server
     ${BOOST_SERVER_LIBS}
     ${CMAKE_THREAD_LIBS_INIT})
 
+target_link_libraries(hello_world_async_server_with_work_queue
+    ${BOOST_SERVER_LIBS}
+    ${CMAKE_THREAD_LIBS_INIT})
+
 target_link_libraries(hello_world_client
     ${BOOST_CLIENT_LIBS}
     ${CMAKE_THREAD_LIBS_INIT}
@@ -87,6 +92,7 @@ if (OPENSSL_FOUND)
   target_link_libraries(rss_reader ${OPENSSL_LIBRARIES})
   target_link_libraries(twitter_search ${OPENSSL_LIBRARIES})
   target_link_libraries(hello_world_server ${OPENSSL_LIBRARIES})
+  target_link_libraries(hello_world_async_server_with_work_queue ${OPENSSL_LIBRARIES})
   target_link_libraries(hello_world_client ${OPENSSL_LIBRARIES})
 endif (OPENSSL_FOUND)
 
@@ -97,6 +103,7 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
   target_link_libraries(rss_reader rt)
   target_link_libraries(twitter_search rt)
   target_link_libraries(hello_world_server rt)
+  target_link_libraries(hello_world_async_server_with_work_queue rt)
   target_link_libraries(hello_world_client rt)
 endif()
 
@@ -117,6 +124,7 @@ set_target_properties(atom_reader PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETL
 set_target_properties(rss_reader PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
 set_target_properties(twitter_search PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
 set_target_properties(hello_world_server PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
+set_target_properties(hello_world_async_server_with_work_queue PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
 set_target_properties(hello_world_client PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
 if (UNIX)
   set_target_properties(fileserver PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
