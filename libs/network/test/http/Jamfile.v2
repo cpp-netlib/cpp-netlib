@@ -28,6 +28,7 @@ run request_incremental_parser_test.cpp ;
 run request_linearize_test.cpp /cpp-netlib//cppnetlib-uri ;
 run response_incremental_parser_test.cpp /cpp-netlib//cppnetlib-server-parsers ;
 run server_constructor_test.cpp /cpp-netlib//cppnetlib-server-parsers ;
+run server_header_parser_test.cpp /cpp-netlib//cppnetlib-server-parsers ;
 #run server_include_inlined.cpp : <define>BOOST_NETWORK_NO_LIB ;
 
 exe http_async_server : server_async.cpp /cpp-netlib//cppnetlib-server-parsers ;
