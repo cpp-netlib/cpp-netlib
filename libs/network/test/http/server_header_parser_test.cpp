@@ -26,17 +26,17 @@ namespace fusion = boost::fusion;
 using namespace boost::network::http;
 
 BOOST_AUTO_TEST_CASE(async_connection_parse_headers) {
-	request_header_narrow utf8_header = { "X-Utf8-Test-Header", "R\uc5abdolfs" };
-	std::string valid_http_request;
-	valid_http_request.append(utf8_header.name).append(": ").append(utf8_header.value).append("\r\n\r\n");
-	std::vector<request_header_narrow> headers;
-	parse_headers(valid_http_request, headers);
-	std::vector<request_header_narrow>::iterator utf8_header_iterator = std::find_if(headers.begin(), headers.end(), [&utf8_header, &utf8_header_iterator](request_header_narrow& header)
-	{
-		if (header.name == utf8_header.name && header.value == utf8_header.value)
-			return true;
-		return false;
-	});
-	BOOST_CHECK(utf8_header_iterator != headers.end());
-	std::cout << "utf8 header parsed, name: " << utf8_header_iterator->name << ", value: " << utf8_header_iterator->value << std::endl;
+    request_header_narrow utf8_header = { "X-Utf8-Test-Header", "R\uc5abdolfs" };
+    std::string valid_http_request;
+    valid_http_request.append(utf8_header.name).append(": ").append(utf8_header.value).append("\r\n\r\n");
+    std::vector<request_header_narrow> headers;
+    parse_headers(valid_http_request, headers);
+    std::vector<request_header_narrow>::iterator utf8_header_iterator = std::find_if(headers.begin(), headers.end(), [&utf8_header, &utf8_header_iterator](request_header_narrow& header)
+    {
+        if (header.name == utf8_header.name && header.value == utf8_header.value)
+            return true;
+        return false;
+    });
+    BOOST_CHECK(utf8_header_iterator != headers.end());
+    std::cout << "utf8 header parsed, name: " << utf8_header_iterator->name << ", value: " << utf8_header_iterator->value << std::endl;
 }
