@@ -13,6 +13,7 @@
 #include <boost/network/utils/thread_pool.hpp>
 #include <boost/optional.hpp>
 #include <boost/shared_ptr.hpp>
+#include <boost/date_time/posix_time/posix_time_duration.hpp>
 
 namespace boost { namespace network { namespace http {
 
@@ -30,6 +31,7 @@ struct server_options {
   , non_blocking_io_(true)
   , linger_(true)
   , linger_timeout_(0)
+  , keepalive_timeout_(15)
   , receive_buffer_size_()
   , send_buffer_size_()
   , receive_low_watermark_()
@@ -47,6 +49,7 @@ struct server_options {
   , non_blocking_io_(other.non_blocking_io_)
   , linger_(other.linger_)
   , linger_timeout_(0)
+  , keepalive_timeout_(other.keepalive_timeout_)
   , receive_buffer_size_(other.receive_buffer_size_)
   , send_buffer_size_(other.send_buffer_size_)
   , receive_low_watermark_(other.receive_low_watermark_)
@@ -69,6 +72,7 @@ struct server_options {
     swap(non_blocking_io_, other.non_blocking_io_);
     swap(linger_, other.linger_);
     swap(linger_timeout_, other.linger_timeout_);
+    swap(keepalive_timeout_, other.keepalive_timeout_);
     swap(receive_buffer_size_, other.receive_buffer_size_);
     swap(send_buffer_size_, other.send_buffer_size_);
     swap(receive_low_watermark_, other.receive_low_watermark_);
@@ -84,6 +88,7 @@ struct server_options {
   server_options &non_blocking_io(bool v) { non_blocking_io_ = v; return *this; }
   server_options &linger(bool v) { linger_ = v; return *this; }
   server_options &linger_timeout(size_t v) { linger_timeout_ = v; return *this; }
+  server_options &keepalive_timeout(boost::posix_time::seconds v) { keepalive_timeout_ = v; return *this; }
   server_options &receive_buffer_size(boost::asio::socket_base::receive_buffer_size v) { receive_buffer_size_ = v; return *this; }
   server_options &send_buffer_size(boost::asio::socket_base::send_buffer_size v) { send_buffer_size_ = v; return *this; }
   server_options &receive_low_watermark(boost::asio::socket_base::receive_low_watermark v) { receive_low_watermark_ = v; return *this; }
@@ -99,6 +104,7 @@ struct server_options {
   bool non_blocking_io() const { return non_blocking_io_; }
   bool linger() const { return linger_; }
   size_t linger_timeout() const { return linger_timeout_; }
+  boost::posix_time::seconds keepalive_timeout() const { return keepalive_timeout_; }
   boost::optional<boost::asio::socket_base::receive_buffer_size> receive_buffer_size() const { return receive_buffer_size_; }
   boost::optional<boost::asio::socket_base::send_buffer_size> send_buffer_size() const { return send_buffer_size_; }
   boost::optional<boost::asio::socket_base::receive_low_watermark> receive_low_watermark() const { return receive_low_watermark_; }
@@ -115,6 +121,7 @@ struct server_options {
   bool non_blocking_io_;
   bool linger_;
   size_t linger_timeout_;
+  boost::posix_time::seconds keepalive_timeout_;
   boost::optional<boost::asio::socket_base::receive_buffer_size> receive_buffer_size_;
   boost::optional<boost::asio::socket_base::send_buffer_size> send_buffer_size_;
   boost::optional<boost::asio::socket_base::receive_low_watermark> receive_low_watermark_;

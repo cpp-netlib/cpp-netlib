@@ -36,6 +36,7 @@ namespace boost { namespace network { namespace http {
         , handler_(options.handler())
         , address_(options.address())
         , port_(options.port())
+        , keepalive_timeout_(options.keepalive_timeout())
         , acceptor_(server_storage_base::service_)
         , new_connection()
         , listening_mutex_()
@@ -60,9 +61,9 @@ namespace boost { namespace network { namespace http {
         }
 
         private:
-
         Handler & handler_;
         string_type address_, port_;
+        const boost::posix_time::seconds keepalive_timeout_;
         boost::asio::ip::tcp::acceptor acceptor_;
         boost::shared_ptr<sync_connection<Tag,Handler> > new_connection;
         boost::mutex listening_mutex_;
@@ -74,7 +75,7 @@ namespace boost { namespace network { namespace http {
           socket_options_base::socket_options(new_connection->socket());
           new_connection->start();
           new_connection.reset(
-              new sync_connection<Tag, Handler>(service_, handler_));
+              new sync_connection<Tag, Handler>(service_, handler_, keepalive_timeout_));
           acceptor_.async_accept(
               new_connection->socket(),
               boost::bind(&sync_server_base<Tag, Handler>::handle_accept,
@@ -109,7 +110,7 @@ namespace boost { namespace network { namespace http {
                 BOOST_NETWORK_MESSAGE("Error listening on socket: " << address_ << ':' << port_ << " -- reason: '" << error << '\'');
                 boost::throw_exception(std::runtime_error("Error listening on socket."));
             }
-            new_connection.reset(new sync_connection<Tag,Handler>(service_, handler_));
+            new_connection.reset(new sync_connection<Tag,Handler>(service_, handler_, keepalive_timeout_));
             acceptor_.async_accept(new_connection->socket(),
                 boost::bind(&sync_server_base<Tag,Handler>::handle_accept,
                             this, boost::asio::placeholders::error));

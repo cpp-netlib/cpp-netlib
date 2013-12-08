@@ -279,7 +279,7 @@ namespace boost { namespace network { namespace http {
         boost::asio::const_buffer to_buffer(status_type status) {
             using boost::asio::buffer;
             static const string_type ok =
-              "HTTP/1.0 200 OK\r\n";
+              "HTTP/1.1 200 OK\r\n";
             static const string_type created =
               "HTTP/1.0 201 Created\r\n";
             static const string_type accepted =
@@ -387,4 +387,3 @@ namespace boost { namespace network { namespace http {
 } // namespace boost
 
 #endif // BOOST_NETWORK_PROTOCOL_HTTP_IMPL_RESPONSE_RESPONSE_IPP
-
