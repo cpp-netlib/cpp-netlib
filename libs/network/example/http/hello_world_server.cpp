@@ -31,9 +31,14 @@ struct hello_world {
         server::string_type ip = source(request);
         unsigned int port = request.source_port;
         std::ostringstream data;
-        data << "Hello, " << ip << ':' << port << '!';
-        response = server::response::stock_reply(
-            server::response::ok, data.str());
+        size_t anzElem = request.headers.size();
+        data << "Hello, " << ip << ':' << port << '!' << "<br/>" << "<b>Amount of Header Elements: " << anzElem << "</b><br/>";
+        for (auto elem : request.headers)
+        {
+            data << "Header-Element-Name (" << elem.name << "): " << elem.value << "<br/>";
+        }
+
+        response = server::response::stock_reply(server::response::ok, data.str());
     }
     /*<< It's necessary to define a log function, but it's ignored in
          this example. >>*/
