@@ -31,10 +31,17 @@ struct hello_world {
         server::string_type ip = source(request);
         unsigned int port = request.source_port;
         std::ostringstream data;
-        size_t anzElem = request.headers.size();
-        data << "Hello, " << ip << ':' << port << '!' << "<br/>" << "<b>Amount of Header Elements: " << anzElem << "</b><br/>";
-        for (auto elem : request.headers)
-        {
+        size_t anz_elem = request.headers.size();
+        data    << "Hello, "
+            << ip
+            << ':'
+            << port
+            << '!'
+            << "<br/>"
+            << "<b>Amount of Header Elements: "
+            << anz_elem
+            << "</b><br/>";
+        for (auto elem : request.headers) {
             data << "Header-Element-Name (" << elem.name << "): " << elem.value << "<br/>";
         }
 
