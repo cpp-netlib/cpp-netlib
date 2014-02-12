@@ -33,5 +33,17 @@ foreach(example ${EXAMPLES})
     ${ICU_LIBRARIES} ${ICU_I18N_LIBRARIES}
     ${CMAKE_THREAD_LIBS_INIT}
     )
-  set_target_properties(${example} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
 endforeach(example)
+
+if(CPP-NETLIB_BUILD_TESTS)
+  add_test(read_headers read_headers http://www.google.com)
+  set(download_url http://upload.wikimedia.org/wikipedia/meta/0/08/)
+  set(download_file Wikipedia-logo-v2_1x.png)
+  add_test(simple_wget simple_wget ${download_url}/${download_file})
+  if(OPENSSL_FOUND)
+    add_test(read_headers_https read_headers https://www.google.com)
+    set(download_url https://github.com/cpp-netlib/cpp-netlib/archive)
+    set(download_file cpp-netlib-0.10.1.tar.gz)
+    add_test(simple_wget_https simple_wget ${download_url}/${download_file})
+  endif()
+endif()
