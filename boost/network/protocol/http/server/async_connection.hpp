@@ -170,6 +170,29 @@ namespace boost { namespace network { namespace http {
             socket_.shutdown(asio::ip::tcp::socket::shutdown_receive, ignored);
         }
 
+        void restart()
+        {
+            lock_guard lock(headers_mutex);
+            if (!headers_already_sent) {
+                boost::throw_exception(
+                        std::logic_error("Current request has not be answered."));
+            }
+
+            if (error_encountered) {
+                boost::throw_exception(
+                        boost::system::system_error(*error_encountered));
+            }
+
+            headers_in_progress = false;
+            headers_already_sent = false;
+            partial_parsed.clear();
+            parser.reset();
+            request temp;
+            request_.swap(temp);
+            new_start = read_buffer_.begin();
+            start();
+        }
+
         /** Function: template <class Range> set_headers(Range headers)
          *  Precondition: headers have not been sent yet
          *  Postcondition: headers have been linearized to a buffer, 
