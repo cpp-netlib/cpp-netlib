@@ -43,7 +43,7 @@ struct async_connection_base {
       optional<boost::network::http::certificate_chain_container>
           certificate_chain =
               optional<boost::network::http::certificate_chain_container>(),
-      int timeout = = optional<int>(),
+      int timeout = optional<int>(),
       optional<string_type> certificate_filename = optional<string_type>(),
       optional<string_type> const &verify_path = optional<string_type>(),
       optional<string_type> certificate_file = optional<string_type>(),
