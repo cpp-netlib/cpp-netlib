@@ -65,17 +65,18 @@ struct basic_client_impl
       base_type;
   typedef typename base_type::string_type string_type;
 
-  basic_client_impl(bool cache_resolved, bool follow_redirect,
-                    bool always_verify_peer,
-                    optional<string_type> const& certificate_filename,
-                    optional<string_type> const& verify_path,
-                    optional<string_type> const& certificate_file,
-                    optional<string_type> const& private_key_file,
-                    boost::shared_ptr<boost::asio::io_service> service,
-                    int timeout)
+  basic_client_impl(
+      bool cache_resolved, bool follow_redirect, bool always_verify_peer,
+      optional<boost::network::http::certificate_chain_container> const&
+          certificate_chain,
+      optional<string_type> const& certificate_filename,
+      optional<string_type> const& verify_path,
+      optional<string_type> const& certificate_file,
+      optional<string_type> const& private_key_file,
+      boost::shared_ptr<boost::asio::io_service> service, int timeout)
       : base_type(cache_resolved, follow_redirect, always_verify_peer, timeout,
-                  service, certificate_filename, verify_path, certificate_file,
-                  private_key_file) {}
+                  service, certificate_chain, certificate_filename, verify_path,
+                  certificate_file, private_key_file) {}
 
   ~basic_client_impl() {}
 };

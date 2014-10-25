@@ -13,10 +13,12 @@
 
 boost::network::http::impl::ssl_delegate::ssl_delegate(
     asio::io_service &service, bool always_verify_peer,
-    optional<std::string> certificate_filename,
+    optional<boost::network::http::certificate_chain_container>
+        certificate_chain, optional<std::string> certificate_filename,
     optional<std::string> verify_path, optional<std::string> certificate_file,
     optional<std::string> private_key_file)
     : service_(service),
+      certificate_chain_(certificate_chain),
       certificate_filename_(certificate_filename),
       verify_path_(verify_path),
       certificate_file_(certificate_file),
@@ -38,6 +40,15 @@ void boost::network::http::impl::ssl_delegate::connect(
       context_->set_verify_mode(asio::ssl::context::verify_peer);
     else
       context_->set_verify_mode(asio::ssl::context::verify_none);
+  }
+  if (certificate_chain_ && !certificate_chain_->empty()) {
+    context_->set_verify_mode(asio::ssl::context::verify_peer);
+    std::list<std::string>::iterator iterCurrent = certificate_chain_->begin(),
+                                     iterEnd = certificate_chain_->end();
+    for (; iterCurrent != iterEnd; ++iterCurrent) {
+      context_->add_certificate_authority(boost::asio::const_buffer(
+          (*iterCurrent).data(), (*iterCurrent).size()));
+    }
   }
   if (certificate_file_)
     context_->use_certificate_file(*certificate_file_,

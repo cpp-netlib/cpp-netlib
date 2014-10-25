@@ -19,6 +19,8 @@
 #include <boost/network/protocol/http/request.hpp>
 #include <boost/network/protocol/http/traits/resolver_policy.hpp>
 
+#include <boost/network/protocol/http/client/options.hpp>
+
 namespace boost {
 namespace network {
 namespace http {

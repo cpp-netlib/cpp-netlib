@@ -39,7 +39,11 @@ struct async_connection_base {
   // tag.
   static connection_ptr new_connection(
       resolve_function resolve, resolver_type &resolver, bool follow_redirect,
-      bool always_verify_peer, bool https, int timeout,
+      bool always_verify_peer, bool https,
+      optional<boost::network::http::certificate_chain_container>
+          certificate_chain =
+              optional<boost::network::http::certificate_chain_container>(),
+      int timeout = = optional<int>(),
       optional<string_type> certificate_filename = optional<string_type>(),
       optional<string_type> const &verify_path = optional<string_type>(),
       optional<string_type> certificate_file = optional<string_type>(),
@@ -52,8 +56,8 @@ struct async_connection_base {
         resolver, resolve, follow_redirect, timeout,
         delegate_factory_type::new_connection_delegate(
             resolver.get_io_service(), https, always_verify_peer,
-            certificate_filename, verify_path, certificate_file,
-            private_key_file)));
+            certificate_chain, certificate_filename, verify_path,
+            certificate_file, private_key_file)));
     BOOST_ASSERT(temp.get() != 0);
     return temp;
   }

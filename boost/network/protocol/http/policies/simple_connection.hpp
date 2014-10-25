@@ -18,6 +18,7 @@
 #include <boost/network/protocol/http/request.hpp>
 #include <boost/network/protocol/http/traits/resolver_policy.hpp>
 #include <boost/network/protocol/http/client/connection/sync_base.hpp>
+#include <boost/network/protocol/http/client/options.hpp>
 #include <boost/tuple/tuple.hpp>
 #include <boost/bind.hpp>
 #include <boost/algorithm/string/predicate.hpp>
@@ -107,6 +108,9 @@ struct simple_connection_policy : resolver_policy<Tag>::type {
   connection_ptr get_connection(
       resolver_type& resolver, basic_request<Tag> const& request_,
       bool always_verify_peer,
+      optional<boost::network::http::certificate_chain_container> const&
+          certificate_chain =
+              optional<boost::network::http::certificate_chain_container>(),
       optional<string_type> const& certificate_filename =
           optional<string_type>(),
       optional<string_type> const& verify_path = optional<string_type>(),
