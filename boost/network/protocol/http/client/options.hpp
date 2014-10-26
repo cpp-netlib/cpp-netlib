@@ -1,6 +1,7 @@
 #ifndef BOOST_NETWORK_PROTOCOL_HTTP_CLIENT_OPTIONS_HPP_20130128
 #define BOOST_NETWORK_PROTOCOL_HTTP_CLIENT_OPTIONS_HPP_20130128
 
+#include <list>
 #include <boost/network/traits/string.hpp>
 #include <boost/smart_ptr/shared_ptr.hpp>
 #include <boost/optional/optional.hpp>
