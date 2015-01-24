@@ -72,10 +72,6 @@ namespace {
 		BOOST_REQUIRE_NO_THROW( mp = to_mime ( fileName ));
 		BOOST_CHECK_EQUAL ( readfile ( fileName ), from_mime ( mp ));
 		}
-	
-	void test_expected_parse_fail ( const char *fileName ) {
-		}
-	
 }
 
 
