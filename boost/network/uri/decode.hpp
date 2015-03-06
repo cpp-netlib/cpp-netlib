@@ -70,6 +70,8 @@ OutputIterator decode(const InputIterator &in_begin,
     } else {
       *out++ = *it++;
     }
+    if(std::distance(it,in_end)<3)
+      break;
   }
   return out;
 }
