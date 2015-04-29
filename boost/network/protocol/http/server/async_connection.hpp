@@ -294,11 +294,12 @@ struct async_connection
     if (new_start != read_buffer_.begin()) {
       input_range input =
           boost::make_iterator_range(new_start, read_buffer_.end());
+      buffer_type::iterator start_tmp = new_start;
+      new_start = read_buffer_.begin();
       thread_pool().post(
           boost::bind(callback, input, boost::system::error_code(),
-                      std::distance(new_start, data_end),
+                      std::distance(start_tmp, data_end),
                       async_connection<Tag, Handler>::shared_from_this()));
-      new_start = read_buffer_.begin();
       return;
     }
 
@@ -476,7 +477,12 @@ struct async_connection
           } else if (parsed_ok == true) {
             partial_parsed.append(boost::begin(result_range),
                                   boost::end(result_range));
-            parse_headers(partial_parsed, request_.headers);
+            try {
+              parse_headers(partial_parsed, request_.headers);
+            } catch (...) {
+              client_error();
+              break;
+            }
             new_start = boost::end(result_range);
             thread_pool().post(boost::bind(
                 &Handler::operator(), &handler, cref(request_),
