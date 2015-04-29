@@ -14,6 +14,7 @@
 #include <boost/network/protocol/http/client/connection/sync_base.hpp>
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/network/protocol/http/response.hpp>
+#include <boost/network/protocol/http/client/options.hpp>
 #include <utility>
 
 #ifndef BOOST_NETWORK_HTTP_MAXIMUM_REDIRECT_COUNT
@@ -41,9 +42,11 @@ struct pooled_connection_policy : resolver_policy<Tag>::type {
 
   struct connection_impl {
     typedef function<shared_ptr<connection_impl>(
-        resolver_type&, basic_request<Tag> const&, optional<string_type> const&,
+        resolver_type&, basic_request<Tag> const&,
+        optional<boost::network::http::certificate_chain_container> const&,
         optional<string_type> const&, optional<string_type> const&,
-        optional<string_type> const&)> get_connection_function;
+        optional<string_type> const&, optional<string_type> const&)>
+        get_connection_function;
 
     connection_impl(
         resolver_type& resolver, bool follow_redirect, string_type const& host,
@@ -108,8 +111,7 @@ struct pooled_connection_policy : resolver_policy<Tag>::type {
 
         try {
           pimpl->read_status(response_, response_buffer);
-        }
-        catch (boost::system::system_error& e) {
+        } catch (boost::system::system_error& e) {
           if (!retry && e.code() == boost::asio::error::eof) {
             retry = true;
             pimpl->init_socket(request_.host(),
@@ -148,9 +150,10 @@ struct pooled_connection_policy : resolver_policy<Tag>::type {
             if (location_header != boost::end(location_range)) {
               request_.uri(location_header->second);
               connection_ptr connection_;
-              connection_ = get_connection_(
-                  resolver_, request_, certificate_filename_, verify_path_,
-                  certificate_file_, private_key_file_);
+              connection_ =
+                  get_connection_(resolver_, request_, certificate_chain_,
+                                  certificate_filename_, verify_path_,
+                                  certificate_file_, private_key_file_);
               ++count;
               continue;
             } else
@@ -167,6 +170,8 @@ struct pooled_connection_policy : resolver_policy<Tag>::type {
     resolver_type& resolver_;
     bool connection_follow_redirect_;
     get_connection_function get_connection_;
+    optional<boost::network::http::certificate_chain_container>
+        certificate_chain_;
     optional<string_type> certificate_filename_;
     optional<string_type> verify_path_;
     optional<string_type> certificate_file_;
@@ -183,6 +188,9 @@ struct pooled_connection_policy : resolver_policy<Tag>::type {
   connection_ptr get_connection(
       resolver_type& resolver, basic_request<Tag> const& request_,
       bool always_verify_peer,
+      optional<boost::network::http::certificate_chain_container> const&
+          certificate_chain =
+              optional<boost::network::http::certificate_chain_container>(),
       optional<string_type> const& certificate_filename =
           optional<string_type>(),
       optional<string_type> const& verify_path = optional<string_type>(),
@@ -203,7 +211,7 @@ struct pooled_connection_policy : resolver_policy<Tag>::type {
                                                 version_minor>::get_connection,
                       this, boost::arg<1>(), boost::arg<2>(),
                       always_verify_peer, boost::arg<3>(), boost::arg<4>(),
-                      boost::arg<5>(), boost::arg<6>()),
+                      boost::arg<5>(), boost::arg<6>(), boost::arg<7>()),
           boost::iequals(request_.protocol(), string_type("https")),
           always_verify_peer, timeout_, certificate_filename, verify_path,
           certificate_file, private_key_file));

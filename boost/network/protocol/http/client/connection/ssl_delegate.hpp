@@ -14,6 +14,9 @@
 #include <boost/enable_shared_from_this.hpp>
 #include <boost/network/support/is_default_string.hpp>
 #include <boost/network/support/is_default_wstring.hpp>
+#include <boost/network/support/is_default_wstring.hpp>
+
+#include <boost/network/protocol/http/client/options.hpp>
 
 namespace boost {
 namespace network {
@@ -23,6 +26,8 @@ namespace impl {
 struct ssl_delegate : connection_delegate,
                       enable_shared_from_this<ssl_delegate> {
   ssl_delegate(asio::io_service &service, bool always_verify_peer,
+               optional<boost::network::http::certificate_chain_container>
+                   certificate_chain,
                optional<std::string> certificate_filename,
                optional<std::string> verify_path,
                optional<std::string> certificate_file,
@@ -41,6 +46,8 @@ struct ssl_delegate : connection_delegate,
 
  private:
   asio::io_service &service_;
+  optional<boost::network::http::certificate_chain_container>
+      certificate_chain_;
   optional<std::string> certificate_filename_;
   optional<std::string> verify_path_;
   optional<std::string> certificate_file_;

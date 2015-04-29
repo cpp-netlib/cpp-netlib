@@ -36,17 +36,19 @@ struct async_connection_policy : resolver_policy<Tag>::type {
   typedef function<bool(string_type&)> body_generator_function_type;
 
   struct connection_impl {
-    connection_impl(bool follow_redirect, bool always_verify_peer,
-                    resolve_function resolve, resolver_type& resolver,
-                    bool https, int timeout,
-                    optional<string_type> const& certificate_filename,
-                    optional<string_type> const& verify_path,
-                    optional<string_type> const& certificate_file,
-                    optional<string_type> const& private_key_file) {
+    connection_impl(
+        bool follow_redirect, bool always_verify_peer, resolve_function resolve,
+        resolver_type& resolver, bool https,
+        optional<certificate_chain_container> const& certificate_chain,
+        int timeout, optional<string_type> const& certificate_filename,
+        optional<string_type> const& verify_path,
+        optional<string_type> const& certificate_file,
+        optional<string_type> const& private_key_file) {
       pimpl = impl::async_connection_base<
           Tag, version_major,
           version_minor>::new_connection(resolve, resolver, follow_redirect,
-                                         always_verify_peer, https, timeout,
+                                         always_verify_peer, https,
+                                         certificate_chain, timeout,
                                          certificate_filename, verify_path,
                                          certificate_file, private_key_file);
     }
@@ -68,6 +70,9 @@ struct async_connection_policy : resolver_policy<Tag>::type {
   connection_ptr get_connection(
       resolver_type& resolver, basic_request<Tag> const& request_,
       bool always_verify_peer,
+      optional<boost::network::http::certificate_chain_container> const&
+          certificate_chain =
+              optional<boost::network::http::certificate_chain_container>(),
       optional<string_type> const& certificate_filename =
           optional<string_type>(),
       optional<string_type> const& verify_path = optional<string_type>(),
@@ -80,8 +85,9 @@ struct async_connection_policy : resolver_policy<Tag>::type {
                                              version_minor>::resolve,
                     this, boost::arg<1>(), boost::arg<2>(), boost::arg<3>(),
                     boost::arg<4>()),
-        resolver, boost::iequals(protocol_, string_type("https")), timeout_,
-        certificate_filename, verify_path, certificate_file, private_key_file));
+        resolver, boost::iequals(protocol_, string_type("https")),
+        certificate_chain, timeout_, certificate_filename, verify_path,
+        certificate_file, private_key_file));
     return connection_;
   }
 
