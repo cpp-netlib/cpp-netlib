@@ -8,6 +8,9 @@ if (OPENSSL_FOUND)
   include_directories(${OPENSSL_INCLUDE_DIR})
 endif (OPENSSL_FOUND)
 
+include(CheckCXXCompilerFlag)
+CHECK_CXX_COMPILER_FLAG("-std=c++11" COMPILER_SUPPORTS_CXX11)
+
 add_executable(http_client http_client.cpp)
 add_executable(simple_wget simple_wget.cpp)
 add_executable(atom_reader atom/atom.cpp atom/main.cpp)
@@ -19,13 +22,19 @@ add_executable(hello_world_async_server_with_work_queue http/hello_world_async_s
 add_executable(trivial_google trivial_google.cpp)
 if (UNIX)
   add_executable(fileserver http/fileserver.cpp)
+  if (COMPILER_SUPPORTS_CXX11)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
+    add_executable(async_server_file_upload http/async_server_file_upload.cpp)
+  endif()
 endif (UNIX)
+
 add_dependencies(http_client cppnetlib-uri cppnetlib-client-connections)
 add_dependencies(simple_wget cppnetlib-uri cppnetlib-client-connections)
 add_dependencies(atom_reader cppnetlib-uri cppnetlib-client-connections)
 add_dependencies(rss_reader cppnetlib-uri cppnetlib-client-connections)
 add_dependencies(twitter_search cppnetlib-uri cppnetlib-client-connections)
 add_dependencies(trivial_google cppnetlib-uri cppnetlib-client-connections)
+
 set(BOOST_CLIENT_LIBS
     ${Boost_PROGRAM_OPTIONS_LIBRARY}
     ${Boost_THREAD_LIBRARY}
@@ -139,11 +148,25 @@ if (UNIX)
     ${Boost_FILESYSTEM_LIBRARY}
     ${CMAKE_THREAD_LIBS_INIT}
     cppnetlib-server-parsers)
+
+  if (COMPILER_SUPPORTS_CXX11)
+    target_link_libraries(async_server_file_upload
+      ${BOOST_CLIENT_LIBS}
+      ${CMAKE_THREAD_LIBS_INIT}
+      cppnetlib-server-parsers)
+  endif()
+
   if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
     target_link_libraries(fileserver rt)
+    if (COMPILER_SUPPORTS_CXX11)
+      target_link_libraries(async_server_file_upload rt)
+    endif()
   endif()
   if (OPENSSL_FOUND)
     target_link_libraries(fileserver ${OPENSSL_LIBRARIES})
+    if (COMPILER_SUPPORTS_CXX11)
+      target_link_libraries(async_server_file_upload ${OPENSSL_LIBRARIES})
+    endif()
   endif(OPENSSL_FOUND)
 endif (UNIX)
 
@@ -159,4 +182,7 @@ set_target_properties(hello_world_async_server_with_work_queue PROPERTIES RUNTIM
 
 if (UNIX)
   set_target_properties(fileserver PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
+  if (COMPILER_SUPPORTS_CXX11)
+    set_target_properties(async_server_file_upload PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CPP-NETLIB_BINARY_DIR}/example)
+  endif()
 endif (UNIX)
