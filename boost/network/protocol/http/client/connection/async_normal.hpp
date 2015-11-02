@@ -9,27 +9,30 @@
 // (See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
-#include <boost/network/version.hpp>
-#include <boost/network/detail/debug.hpp>
-#include <boost/thread/future.hpp>
-#include <boost/throw_exception.hpp>
-#include <boost/cstdint.hpp>
-#include <boost/range/algorithm/transform.hpp>
 #include <boost/algorithm/string/trim.hpp>
-#include <boost/network/constants.hpp>
-#include <boost/network/traits/ostream_iterator.hpp>
-#include <boost/network/traits/istream.hpp>
-#include <boost/logic/tribool.hpp>
-#include <boost/network/protocol/http/parser/incremental.hpp>
-#include <boost/network/protocol/http/message/wrappers/uri.hpp>
-#include <boost/network/protocol/http/client/connection/async_protocol_handler.hpp>
-#include <boost/network/protocol/http/algorithms/linearize.hpp>
 #include <boost/array.hpp>
+#include <boost/asio/deadline_timer.hpp>
+#include <boost/asio/placeholders.hpp>
+#include <boost/asio/strand.hpp>
+#include <boost/asio/streambuf.hpp>
 #include <boost/assert.hpp>
 #include <boost/bind/protect.hpp>
-#include <iterator>
-
+#include <boost/cstdint.hpp>
+#include <boost/logic/tribool.hpp>
+#include <boost/network/constants.hpp>
+#include <boost/network/detail/debug.hpp>
+#include <boost/network/protocol/http/algorithms/linearize.hpp>
+#include <boost/network/protocol/http/client/connection/async_protocol_handler.hpp>
+#include <boost/network/protocol/http/message/wrappers/uri.hpp>
+#include <boost/network/protocol/http/parser/incremental.hpp>
 #include <boost/network/protocol/http/traits/delegate_factory.hpp>
+#include <boost/network/traits/istream.hpp>
+#include <boost/network/traits/ostream_iterator.hpp>
+#include <boost/network/version.hpp>
+#include <boost/range/algorithm/transform.hpp>
+#include <boost/thread/future.hpp>
+#include <boost/throw_exception.hpp>
+#include <iterator>
 
 namespace boost {
 namespace network {
@@ -75,9 +78,9 @@ struct http_async_connection
         is_timedout_(false),
         follow_redirect_(follow_redirect),
         resolver_(resolver),
-        resolve_(resolve),
+        resolve_(std::move(resolve)),
         request_strand_(resolver.get_io_service()),
-        delegate_(delegate) {}
+        delegate_(std::move(delegate)) {}
 
   // This is the main entry point for the connection/request pipeline.
   // We're
@@ -94,14 +97,14 @@ struct http_async_connection
                   &command_streambuf));
     this->method = method;
     boost::uint16_t port_ = port(request);
-	string_type host_ = host(request);
-	boost::uint16_t source_port = request.source_port();
+    string_type host_ = host(request);
+    boost::uint16_t source_port = request.source_port();
 
     resolve_(resolver_, host_, port_,
              request_strand_.wrap(boost::bind(
                  &this_type::handle_resolved, this_type::shared_from_this(),
-                 host_, port_, source_port, get_body, callback,
-                 generator, boost::arg<1>(), boost::arg<2>())));
+                 host_, port_, source_port, get_body, callback, generator,
+                 boost::arg<1>(), boost::arg<2>())));
     if (timeout_ > 0) {
       timer_.expires_from_now(boost::posix_time::seconds(timeout_));
       timer_.async_wait(request_strand_.wrap(
@@ -131,14 +134,14 @@ struct http_async_connection
     is_timedout_ = true;
   }
 
-  void handle_resolved(string_type host, boost::uint16_t port, boost::uint16_t source_port, bool get_body,
+  void handle_resolved(string_type host, boost::uint16_t port,
+                       boost::uint16_t source_port, bool get_body,
                        body_callback_function_type callback,
                        body_generator_function_type generator,
                        boost::system::error_code const& ec,
                        resolver_iterator_pair endpoint_range) {
     if (!ec && !boost::empty(endpoint_range)) {
-      // Here we deal with the case that there was an error encountered
-      // and
+      // Here we deal with the case that there was an error encountered and
       // that there's still more endpoints to try connecting to.
       resolver_iterator iter = boost::begin(endpoint_range);
       asio::ip::tcp::endpoint endpoint(iter->endpoint().address(), port);
@@ -156,7 +159,8 @@ struct http_async_connection
     }
   }
 
-  void handle_connected(string_type host, boost::uint16_t port, boost::uint16_t source_port, bool get_body,
+  void handle_connected(string_type host, boost::uint16_t port,
+                        boost::uint16_t source_port, bool get_body,
                         body_callback_function_type callback,
                         body_generator_function_type generator,
                         resolver_iterator_pair endpoint_range,
@@ -202,18 +206,13 @@ struct http_async_connection
                            body_generator_function_type generator,
                            boost::system::error_code const& ec,
                            std::size_t bytes_transferred) {
-    // TODO(dberris): review parameter necessity.
-    (void)bytes_transferred;
-
     if (!is_timedout_ && !ec) {
       if (generator) {
-        // Here we write some more data that the generator provides,
-        // before
-        // we wait for data from the server.
+        // Here we write some more data that the generator provides, before we
+        // wait for data from the server.
         string_type chunk;
         if (generator(chunk)) {
-          // At this point this means we have more data to write, so we
-          // write
+          // At this point this means we have more data to write, so we write
           // it out.
           std::copy(chunk.begin(), chunk.end(),
                     std::ostreambuf_iterator<typename char_<Tag>::type>(
@@ -265,7 +264,9 @@ struct http_async_connection
                   this_type::shared_from_this(), version, get_body, callback,
                   placeholders::error, placeholders::bytes_transferred)),
               bytes_transferred);
-          if (!parsed_ok || indeterminate(parsed_ok)) return;
+          if (!parsed_ok || indeterminate(parsed_ok)) {
+            return;
+          }
         case status:
           if (ec == boost::asio::error::eof) return;
           parsed_ok = this->parse_status(
@@ -275,7 +276,9 @@ struct http_async_connection
                   this_type::shared_from_this(), status, get_body, callback,
                   placeholders::error, placeholders::bytes_transferred)),
               bytes_transferred);
-          if (!parsed_ok || indeterminate(parsed_ok)) return;
+          if (!parsed_ok || indeterminate(parsed_ok)) {
+            return;
+          }
         case status_message:
           if (ec == boost::asio::error::eof) return;
           parsed_ok = this->parse_status_message(
@@ -285,15 +288,15 @@ struct http_async_connection
                              get_body, callback, placeholders::error,
                              placeholders::bytes_transferred)),
               bytes_transferred);
-          if (!parsed_ok || indeterminate(parsed_ok)) return;
+          if (!parsed_ok || indeterminate(parsed_ok)) {
+            return;
+          }
         case headers:
           if (ec == boost::asio::error::eof) return;
-          // In the following, remainder is the number of bytes that
-          // remain
-          // in the buffer. We need this in the body processing to make
-          // sure
-          // that the data remaining in the buffer is dealt with before
-          // another call to get more data for the body is scheduled.
+	  // In the following, remainder is the number of bytes that remain in
+	  // the buffer. We need this in the body processing to make sure that
+	  // the data remaining in the buffer is dealt with before another call
+	  // to get more data for the body is scheduled.
           fusion::tie(parsed_ok, remainder) = this->parse_headers(
               delegate_,
               request_strand_.wrap(boost::bind(
@@ -302,12 +305,13 @@ struct http_async_connection
                   placeholders::error, placeholders::bytes_transferred)),
               bytes_transferred);
 
-          if (!parsed_ok || indeterminate(parsed_ok)) return;
+          if (!parsed_ok || indeterminate(parsed_ok)) {
+            return;
+          }
 
           if (!get_body) {
-            // We short-circuit here because the user does not
-            // want to get the body (in the case of a HEAD
-            // request).
+	    // We short-circuit here because the user does not want to get the
+	    // body (in the case of a HEAD request).
             this->body_promise.set_value("");
             this->destination_promise.set_value("");
             this->source_promise.set_value("");
@@ -317,26 +321,23 @@ struct http_async_connection
           }
 
           if (callback) {
-            // Here we deal with the spill-over data from the
-            // headers processing. This means the headers data
-            // has already been parsed appropriately and we're
-            // looking to treat everything that remains in the
-            // buffer.
+	    // Here we deal with the spill-over data from the headers
+	    // processing. This means the headers data has already been parsed
+	    // appropriately and we're looking to treat everything that remains
+	    // in the buffer.
             typename protocol_base::buffer_type::const_iterator begin =
                 this->part_begin;
             typename protocol_base::buffer_type::const_iterator end = begin;
             std::advance(end, remainder);
 
-            // We're setting the body promise here to an empty string
-            // because
-            // this can be used as a signaling mechanism for the user to
-            // determine that the body is now ready for processing, even
-            // though the callback is already provided.
+	    // We're setting the body promise here to an empty string because
+	    // this can be used as a signaling mechanism for the user to
+	    // determine that the body is now ready for processing, even though
+	    // the callback is already provided.
             this->body_promise.set_value("");
 
-            // The invocation of the callback is synchronous to allow us
-            // to
-            // wait before scheduling another read.
+	    // The invocation of the callback is synchronous to allow us to
+	    // wait before scheduling another read.
             callback(make_iterator_range(begin, end), ec);
 
             delegate_->read_some(
@@ -347,8 +348,8 @@ struct http_async_connection
                     this_type::shared_from_this(), body, get_body, callback,
                     placeholders::error, placeholders::bytes_transferred)));
           } else {
-            // Here we handle the body data ourself and append to an
-            // ever-growing string buffer.
+	    // Here we handle the body data ourself and append to an
+	    // ever-growing string buffer.
             this->parse_body(
                 delegate_,
                 request_strand_.wrap(boost::bind(
@@ -360,49 +361,43 @@ struct http_async_connection
           return;
         case body:
           if (ec == boost::asio::error::eof || is_ssl_short_read_error) {
-            // Here we're handling the case when the connection has been
-            // closed from the server side, or at least that the end of
-            // file
-            // has been reached while reading the socket. This signals
-            // the end
-            // of the body processing chain.
+	    // Here we're handling the case when the connection has been closed
+	    // from the server side, or at least that the end of file has been
+	    // reached while reading the socket. This signals the end of the
+	    // body processing chain.
             if (callback) {
               typename protocol_base::buffer_type::const_iterator
                   begin = this->part.begin(),
                   end = begin;
               std::advance(end, bytes_transferred);
 
-              // We call the callback function synchronously passing the
-              // error
-              // condition (in this case, end of file) so that it can
-              // handle
-              // it appropriately.
+	      // We call the callback function synchronously passing the error
+	      // condition (in this case, end of file) so that it can handle it
+	      // appropriately.
               callback(make_iterator_range(begin, end), ec);
             } else {
               string_type body_string;
               std::swap(body_string, this->partial_parsed);
               body_string.append(this->part.begin(), bytes_transferred);
-              if (this->is_chunk_encoding)
+              if (this->is_chunk_encoding) {
                 this->body_promise.set_value(parse_chunk_encoding(body_string));
-              else
+              } else {
                 this->body_promise.set_value(body_string);
+              }
             }
-            // TODO set the destination value somewhere!
+            // TODO(dberris): set the destination value somewhere!
             this->destination_promise.set_value("");
             this->source_promise.set_value("");
             this->part.assign('\0');
             this->response_parser_.reset();
             this->timer_.cancel();
           } else {
-            // This means the connection has not been closed yet and we
-            // want
-            // to get more
-            // data.
+	    // This means the connection has not been closed yet and we want to
+	    // get more data.
             if (callback) {
-              // Here we have a body_handler callback. Let's invoke the
-              // callback from here and make sure we're getting more
-              // data
-              // right after.
+	      // Here we have a body_handler callback. Let's invoke the
+	      // callback from here and make sure we're getting more data right
+	      // after.
               typename protocol_base::buffer_type::const_iterator begin =
                   this->part.begin();
               typename protocol_base::buffer_type::const_iterator end = begin;
@@ -416,10 +411,9 @@ struct http_async_connection
                       this_type::shared_from_this(), body, get_body, callback,
                       placeholders::error, placeholders::bytes_transferred)));
             } else {
-              // Here we don't have a body callback. Let's
-              // make sure that we deal with the remainder
-              // from the headers part in case we do have data
-              // that's still in the buffer.
+	      // Here we don't have a body callback. Let's make sure that we
+	      // deal with the remainder from the headers part in case we do
+	      // have data that's still in the buffer.
               this->parse_body(
                   delegate_,
                   request_strand_.wrap(boost::bind(
@@ -450,9 +444,9 @@ struct http_async_connection
           this->headers_promise.set_exception(boost::copy_exception(error));
         case body:
           if (!callback) {
-            // N.B. if callback is non-null, then body_promise has
-            // already been set to value "" to indicate body is
-            // handled by streaming handler so no exception should be set
+	    // N.B. if callback is non-null, then body_promise has already been
+	    // set to value "" to indicate body is handled by streaming handler
+	    // so no exception should be set
             this->body_promise.set_exception(boost::copy_exception(error));
           }
           break;
@@ -473,12 +467,16 @@ struct http_async_connection
          iter =
              std::search(begin, body_string.end(), crlf.begin(), crlf.end())) {
       string_type line(begin, iter);
-      if (line.empty()) break;
+      if (line.empty()) {
+        break;
+      }
       std::stringstream stream(line);
       int len;
       stream >> std::hex >> len;
       std::advance(iter, 2);
-      if (!len) break;
+      if (len == 0) {
+        break;
+      }
       if (len <= body_string.end() - iter) {
         body.insert(body.end(), iter, iter + len);
         std::advance(iter, len + 2);
