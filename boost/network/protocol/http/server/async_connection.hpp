@@ -66,7 +66,7 @@ namespace http {
 extern void parse_version(std::string const& partial_parsed,
                           std::tuple<std::uint8_t, std::uint8_t>& version_pair);
 extern void parse_headers(std::string const& input,
-                          std::vector<request_header_narrow>& container);
+                          std::vector<request_header>& container);
 
 template <class Tag, class Handler>
 struct async_connection
@@ -98,7 +98,7 @@ struct async_connection
     space_unavailable = 507
   };
 
-  typedef typename string<Tag>::type string_type;
+  typedef std::string string_type;
   typedef basic_request<Tag> request;
 
   /// The connection pointer type.
@@ -230,20 +230,19 @@ struct async_connection
     if (error_encountered)
       boost::throw_exception(std::system_error(*error_encountered));
 
-    typedef constants<Tag> consts;
     {
       std::ostream stream(&headers_buffer);
-      stream << consts::http_slash() << 1 << consts::dot() << 1
-             << consts::space() << status << consts::space()
-             << status_message(status) << consts::crlf();
+      stream << constants::http_slash() << 1 << constants::dot() << 1
+             << constants::space() << status << constants::space()
+             << status_message(status) << constants::crlf();
       if (!boost::empty(headers)) {
-        typedef typename string<Tag>::type string_type;
+        typedef std::string string_type;
         boost::transform(headers, std::ostream_iterator<string_type>(stream),
                          linearize_header<Tag>());
       } else {
-        stream << consts::crlf();
+        stream << constants::crlf();
       }
-      stream << consts::crlf();
+      stream << constants::crlf();
     }
 
     auto self = this->shared_from_this();
@@ -462,7 +461,7 @@ struct async_connection
   enum state_t { method, uri, version, headers };
 
   void start() {
-    typename ostringstream<Tag>::type ip_stream;
+    std::ostringstream ip_stream;
     ip_stream << socket_.remote_endpoint().address().to_string() << ':'
               << socket_.remote_endpoint().port();
     request_.source = ip_stream.str();

@@ -26,8 +26,6 @@
 #include <boost/network/protocol/http/message/wrappers/uri.hpp>
 #include <boost/network/protocol/http/parser/incremental.hpp>
 #include <boost/network/protocol/http/traits/delegate_factory.hpp>
-#include <boost/network/traits/istream.hpp>
-#include <boost/network/traits/ostream_iterator.hpp>
 #include <boost/network/version.hpp>
 #include <boost/range/algorithm/transform.hpp>
 #include <boost/throw_exception.hpp>
@@ -93,7 +91,7 @@ struct http_async_connection
     response response_;
     this->init_response(response_, get_body);
     linearize(request, method, version_major, version_minor,
-              std::ostreambuf_iterator<typename char_<Tag>::type>(
+              std::ostreambuf_iterator<char>(
                   &command_streambuf));
     this->method = method;
     std::uint16_t port_ = port(request);
@@ -213,7 +211,7 @@ struct http_async_connection
           // At this point this means we have more data to write, so we write
           // it out.
           std::copy(chunk.begin(), chunk.end(),
-                    std::ostreambuf_iterator<typename char_<Tag>::type>(
+                    std::ostreambuf_iterator<char>(
                         &command_streambuf));
           auto self = this->shared_from_this();
           delegate_->write(
