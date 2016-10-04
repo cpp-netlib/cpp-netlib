@@ -29,7 +29,7 @@ void boost::network::http::impl::normal_delegate::connect(
 
   socket_.reset(new boost::asio::ip::tcp::socket(
       service_,
-      boost::asio::ip::tcp::endpoint(boost::asio::ip::address(), source_port)));
+      boost::asio::ip::tcp::endpoint(boost::asio::ip::address(endpoint.address().is_v4()?boost::asio::ip::address_v4():boost::asio::ip::address_v6()), source_port)));
   socket_->async_connect(endpoint, handler);
 }
 
