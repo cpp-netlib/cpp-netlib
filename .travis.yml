@@ -51,7 +51,7 @@ addons:
       - kalakris-cmake
       - boost-latest
     packages:
-      - libboost-1.55-all-dev
+      - libboost1.55-all-dev
       - gcc-4.8
       - g++-4.8
       - clang-3.6
