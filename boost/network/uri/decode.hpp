@@ -58,6 +58,8 @@ OutputIterator decode(const InputIterator &in_begin,
   InputIterator it = in_begin;
   OutputIterator out = out_begin;
   while (it != in_end) {
+    if(std::distance(it,end)<1)
+      break;
     if (*it == '%') {
 	  if (++it == in_end) throw std::out_of_range("unexpected end of stream");
       value_type v0 = detail::letter_to_hex(*it);
