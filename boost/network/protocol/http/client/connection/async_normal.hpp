@@ -97,17 +97,18 @@ struct http_async_connection
 	string_type host_ = host(request);
 	boost::uint16_t source_port = request.source_port();
 
-    resolve_(resolver_, host_, port_,
-             request_strand_.wrap(boost::bind(
-                 &this_type::handle_resolved, this_type::shared_from_this(),
-                 host_, port_, source_port, get_body, callback,
-                 generator, boost::arg<1>(), boost::arg<2>())));
     if (timeout_ > 0) {
       timer_.expires_from_now(boost::posix_time::seconds(timeout_));
       timer_.async_wait(request_strand_.wrap(
           boost::bind(&this_type::handle_timeout, this_type::shared_from_this(),
                       boost::arg<1>())));
     }
+
+    resolve_(resolver_, host_, port_,
+             request_strand_.wrap(boost::bind(
+                 &this_type::handle_resolved, this_type::shared_from_this(),
+                 host_, port_, source_port, get_body, callback,
+                 generator, boost::arg<1>(), boost::arg<2>())));
     return response_;
   }
 
