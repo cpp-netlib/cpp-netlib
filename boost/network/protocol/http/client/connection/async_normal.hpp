@@ -154,12 +154,12 @@ struct http_async_connection
                         connection_delegate_ptr delegate)
       : timeout_(timeout),
         remove_chunk_markers_(remove_chunk_markers),
-        timer_(resolver.get_io_service()),
+        timer_((boost::asio::io_context &)resolver.get_executor().context()),
         is_timedout_(false),
         follow_redirect_(follow_redirect),
         resolver_(resolver),
         resolve_(std::move(resolve)),
-        request_strand_(resolver.get_io_service()),
+        request_strand_((boost::asio::io_context &)resolver.get_executor().context()),
         delegate_(std::move(delegate)) {}
 
   // This is the main entry point for the connection/request pipeline.
