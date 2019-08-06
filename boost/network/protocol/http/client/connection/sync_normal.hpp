@@ -49,10 +49,10 @@ struct http_sync_connection
                        int timeout)
       : connection_base(),
         timeout_(timeout),
-        timer_(resolver.get_io_service()),
+        timer_((boost::asio::io_context &)resolver.get_executor().context()),
         resolver_(resolver),
         resolve_(std::move(resolve)),
-        socket_(resolver.get_io_service()) {}
+        socket_((boost::asio::io_context &)resolver.get_executor().context()) {}
 
   void init_socket(string_type const& hostname, string_type const& port) {
     connection_base::init_socket(socket_, resolver_, hostname, port, resolve_);

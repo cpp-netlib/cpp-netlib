@@ -60,11 +60,11 @@ struct https_sync_connection
       long ssl_options = 0)
       : connection_base(),
         timeout_(timeout),
-        timer_(resolver.get_io_service()),
+        timer_((boost::asio::io_context &)resolver.get_executor().context()),
         resolver_(resolver),
         resolve_(std::move(resolve)),
-        context_(resolver.get_io_service(), boost::asio::ssl::context::sslv23_client),
-        socket_(resolver.get_io_service(), context_) {
+        context_((boost::asio::io_context &)resolver.get_executor().context(), boost::asio::ssl::context::sslv23_client),
+        socket_((boost::asio::io_context &)resolver.get_executor().context(), context_) {
     if (ciphers) {
       ::SSL_CTX_set_cipher_list(context_.native_handle(), ciphers->c_str());
     }
