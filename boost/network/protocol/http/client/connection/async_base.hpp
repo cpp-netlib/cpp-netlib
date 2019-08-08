@@ -17,6 +17,14 @@
 #include <boost/network/protocol/http/traits/resolver_policy.hpp>
 #include <boost/network/traits/string.hpp>
 
+#ifndef GET_IO_SERVICE
+#if BOOST_VERSION >= 107000
+#define GET_IO_SERVICE(s) ((boost::asio::io_context&)(s).get_executor().context())
+#else
+#define GET_IO_SERVICE(s) ((s).get_io_service())
+#endif
+#endif
+
 namespace boost {
 namespace network {
 namespace http {
@@ -59,7 +67,7 @@ struct async_connection_base {
         async_connection;
     typedef typename delegate_factory<Tag>::type delegate_factory_type;
     auto delegate = delegate_factory_type::new_connection_delegate(
-        (boost::asio::io_context &)resolver.get_executor().context(), https, always_verify_peer,
+        GET_IO_SERVICE(resolver), https, always_verify_peer,
         certificate_filename, verify_path, certificate_file, private_key_file,
         ciphers, sni_hostname, ssl_options);
     auto temp = std::make_shared<async_connection>(

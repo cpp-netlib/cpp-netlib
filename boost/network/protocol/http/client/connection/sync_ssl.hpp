@@ -17,6 +17,14 @@
 #include <boost/network/protocol/http/request.hpp>
 #include <boost/network/protocol/http/traits/resolver_policy.hpp>
 
+#ifndef GET_IO_SERVICE
+#if BOOST_VERSION >= 107000
+#define GET_IO_SERVICE(s) ((boost::asio::io_context&)(s).get_executor().context())
+#else
+#define GET_IO_SERVICE(s) ((s).get_io_service())
+#endif
+#endif
+
 namespace boost {
 namespace network {
 namespace http {
@@ -60,11 +68,11 @@ struct https_sync_connection
       long ssl_options = 0)
       : connection_base(),
         timeout_(timeout),
-        timer_((boost::asio::io_context &)resolver.get_executor().context()),
+        timer_(GET_IO_SERVICE(resolver)),
         resolver_(resolver),
         resolve_(std::move(resolve)),
-        context_((boost::asio::io_context &)resolver.get_executor().context(), boost::asio::ssl::context::sslv23_client),
-        socket_((boost::asio::io_context &)resolver.get_executor().context(), context_) {
+        context_(GET_IO_SERVICE(resolver), boost::asio::ssl::context::sslv23_client),
+        socket_(GET_IO_SERVICE(resolver), context_) {
     if (ciphers) {
       ::SSL_CTX_set_cipher_list(context_.native_handle(), ciphers->c_str());
     }

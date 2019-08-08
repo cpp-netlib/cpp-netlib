@@ -33,6 +33,14 @@
 #include <boost/range/iterator_range.hpp>
 #include <boost/throw_exception.hpp>
 
+#ifndef GET_IO_SERVICE
+#if BOOST_VERSION >= 107000
+#define GET_IO_SERVICE(s) ((boost::asio::io_context&)(s).get_executor().context())
+#else
+#define GET_IO_SERVICE(s) ((s).get_io_service())
+#endif
+#endif
+
 namespace boost {
 namespace network {
 namespace http {
@@ -154,12 +162,12 @@ struct http_async_connection
                         connection_delegate_ptr delegate)
       : timeout_(timeout),
         remove_chunk_markers_(remove_chunk_markers),
-        timer_((boost::asio::io_context &)resolver.get_executor().context()),
+        timer_(GET_IO_SERVICE(resolver)),
         is_timedout_(false),
         follow_redirect_(follow_redirect),
         resolver_(resolver),
         resolve_(std::move(resolve)),
-        request_strand_((boost::asio::io_context &)resolver.get_executor().context()),
+        request_strand_(GET_IO_SERVICE(resolver)),
         delegate_(std::move(delegate)) {}
 
   // This is the main entry point for the connection/request pipeline.
